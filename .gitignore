@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+dist/
+build/
+
+# Environment & Secrets (NEVER commit)
+.env
+.env.*
+!.env.example
+
+# Official / local datasets (keep directory, ignore large raw dumps)
+*.zip
+backend/data/*.json
+backend/data/*.csv
+backend/data/official/
+!backend/data/.gitkeep
+
+# Evaluation run artifacts & logs
+*.log
+npm-debug.log*
+backend/eval-results/
+coverage/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Build caches
+.vite/
+*.tsbuildinfo

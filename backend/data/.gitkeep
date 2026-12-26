@@ -1,0 +1,10 @@
+# Place the official Twiggy Genie competition dataset files (JSON or CSV) here.
+# Example:
+#   restaurants.json / restaurants.csv
+#   dishes.json / dishes.csv (or menu.json / menu.csv)
+#
+# Then inspect before importing:
+#   npm run dataset:inspect -- --dir ./data
+#
+# Import into MongoDB Atlas (preserves all original IDs):
+#   npm run dataset:import -- --dir ./data
