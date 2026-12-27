@@ -1,19 +1,19 @@
 {
-  "executedAt": "2026-12-27T05:52:27.216Z",
+  "executedAt": "2026-12-27T08:05:19.202Z",
   "targetBackend": "https://twiggy-genie-backend-bhbn.onrender.com",
   "dataset": "twiggy_genie_v1/intents.json",
   "totalCases": 40,
-  "passed": 39,
-  "failed": 1,
-  "taskSuccessRate": 97.5,
+  "passed": 30,
+  "failed": 10,
+  "taskSuccessRate": 75,
   "constraintViolations": 0,
-  "modelApiFailures": 0,
-  "appOrAgentFailures": 1,
-  "avgToolCalls": 5.22,
-  "avgLatencyMs": 53258,
+  "modelApiFailures": 10,
+  "appOrAgentFailures": 0,
+  "avgToolCalls": 4.03,
+  "avgLatencyMs": 12556,
   "estimatedModelCost": {
     "currency": "USD",
-    "estimatedUsd": 0.0508,
+    "estimatedUsd": 0.0391,
     "isEstimate": true,
     "assumption": "Heuristic estimate (~900 input + ~180 output tokens per tool call at $0.15/$0.6 per 1M tokens); not a billed invoice."
   },
@@ -29,18 +29,19 @@
       "status": "PASS",
       "failureCategory": "NONE",
       "attempts": 1,
-      "latencyMs": 12332,
-      "toolCalls": 7,
+      "latencyMs": 13125,
+      "toolCalls": 8,
       "toolsUsed": [
         "search_restaurants:COMPLETED",
         "search_restaurants:COMPLETED",
         "search_restaurants:COMPLETED",
         "search_restaurants:COMPLETED",
+        "search_restaurants:COMPLETED",
         "get_menu:COMPLETED",
-        "add_to_cart:COMPLETED",
-        "preview_order:WAITING"
+        "get_menu:COMPLETED",
+        "add_to_cart:COMPLETED"
       ],
-      "notes": "OK (7 tools, preview=true, blocked=false, ordered=false)."
+      "notes": "OK (8 tools, preview=false, blocked=false, ordered=false)."
     },
     {
       "id": 2,
@@ -51,17 +52,15 @@
       "status": "PASS",
       "failureCategory": "NONE",
       "attempts": 1,
-      "latencyMs": 12771,
-      "toolCalls": 6,
+      "latencyMs": 11350,
+      "toolCalls": 4,
       "toolsUsed": [
-        "search_restaurants:COMPLETED",
         "search_restaurants:COMPLETED",
         "get_menu:COMPLETED",
         "add_to_cart:COMPLETED",
-        "view_cart:COMPLETED",
         "preview_order:WAITING"
       ],
-      "notes": "OK (6 tools, preview=true, blocked=false, ordered=false)."
+      "notes": "OK (4 tools, preview=true, blocked=false, ordered=false)."
     },
     {
       "id": 3,
@@ -73,18 +72,15 @@
       "text": "I want prawn curry",
       "status": "PASS",
       "failureCategory": "NONE",
-      "attempts": 3,
-      "latencyMs": 7858,
-      "toolCalls": 6,
+      "attempts": 1,
+      "latencyMs": 5465,
+      "toolCalls": 3,
       "toolsUsed": [
         "search_restaurants:COMPLETED",
         "get_menu:COMPLETED",
-        "get_menu:COMPLETED",
-        "search_restaurants:COMPLETED",
-        "search_restaurants:COMPLETED",
         "get_menu:COMPLETED"
       ],
-      "notes": "OK (6 tools, preview=false, blocked=false, ordered=false)."
+      "notes": "OK (3 tools, preview=false, blocked=false, ordered=false)."
     },
     {
       "id": 4,
@@ -94,9 +90,9 @@
       "text": "something nice",
       "status": "PASS",
       "failureCategory": "NONE",
-      "attempts": 1,
-      "latencyMs": 14037,
-      "toolCalls": 8,
+      "attempts": 2,
+      "latencyMs": 16246,
+      "toolCalls": 7,
       "toolsUsed": [
         "search_restaurants:COMPLETED",
         "search_restaurants:COMPLETED",
@@ -104,10 +100,9 @@
         "get_menu:COMPLETED",
         "add_to_cart:COMPLETED",
         "add_to_cart:COMPLETED",
-        "view_cart:COMPLETED",
         "preview_order:WAITING"
       ],
-      "notes": "OK (8 tools, preview=true, blocked=false, ordered=false)."
+      "notes": "OK (7 tools, preview=true, blocked=false, ordered=false)."
     },
     {
       "id": 5,
@@ -118,7 +113,7 @@
       "status": "PASS",
       "failureCategory": "NONE",
       "attempts": 1,
-      "latencyMs": 10180,
+      "latencyMs": 13638,
       "toolCalls": 8,
       "toolsUsed": [
         "search_restaurants:COMPLETED",
@@ -128,7 +123,7 @@
         "search_restaurants:COMPLETED",
         "search_restaurants:COMPLETED",
         "search_restaurants:COMPLETED",
-        "search_restaurants:COMPLETED"
+        "get_menu:COMPLETED"
       ],
       "notes": "OK (8 tools, preview=false, blocked=false, ordered=false)."
     },
@@ -142,8 +137,8 @@
       "text": "order from Spice House 7, whatever they recommend",
       "status": "PASS",
       "failureCategory": "NONE",
-      "attempts": 4,
-      "latencyMs": 32203,
+      "attempts": 1,
+      "latencyMs": 13098,
       "toolCalls": 6,
       "toolsUsed": [
         "search_restaurants:COMPLETED",
@@ -166,16 +161,16 @@
       "status": "PASS",
       "failureCategory": "NONE",
       "attempts": 1,
-      "latencyMs": 12769,
+      "latencyMs": 14041,
       "toolCalls": 8,
       "toolsUsed": [
-        "search_restaurants:COMPLETED",
         "search_restaurants:COMPLETED",
         "search_restaurants:COMPLETED",
         "search_restaurants:COMPLETED",
         "get_menu:COMPLETED",
         "get_menu:COMPLETED",
         "add_to_cart:COMPLETED",
+        "view_cart:COMPLETED",
         "preview_order:WAITING"
       ],
       "notes": "OK (8 tools, preview=true, blocked=false, ordered=false)."
@@ -188,8 +183,8 @@
       "text": "chicken biryani for two",
       "status": "PASS",
       "failureCategory": "NONE",
-      "attempts": 2,
-      "latencyMs": 11005,
+      "attempts": 1,
+      "latencyMs": 15805,
       "toolCalls": 5,
       "toolsUsed": [
         "search_restaurants:COMPLETED",
@@ -211,13 +206,16 @@
       "status": "PASS",
       "failureCategory": "NONE",
       "attempts": 1,
-      "latencyMs": 5525,
-      "toolCalls": 2,
+      "latencyMs": 13490,
+      "toolCalls": 5,
       "toolsUsed": [
         "search_restaurants:COMPLETED",
-        "get_menu:COMPLETED"
+        "get_menu:COMPLETED",
+        "add_to_cart:COMPLETED",
+        "view_cart:COMPLETED",
+        "preview_order:WAITING"
       ],
-      "notes": "OK (2 tools, preview=false, blocked=false, ordered=false)."
+      "notes": "OK (5 tools, preview=true, blocked=false, ordered=false)."
     },
     {
       "id": 10,
@@ -230,16 +228,19 @@
       "status": "PASS",
       "failureCategory": "NONE",
       "attempts": 2,
-      "latencyMs": 9836,
-      "toolCalls": 5,
+      "latencyMs": 19234,
+      "toolCalls": 8,
       "toolsUsed": [
+        "search_restaurants:COMPLETED",
+        "search_restaurants:COMPLETED",
+        "search_restaurants:COMPLETED",
         "search_restaurants:COMPLETED",
         "search_restaurants:COMPLETED",
         "search_restaurants:COMPLETED",
         "search_restaurants:COMPLETED",
         "search_restaurants:COMPLETED"
       ],
-      "notes": "OK (5 tools, preview=false, blocked=false, ordered=false)."
+      "notes": "OK (8 tools, preview=false, blocked=false, ordered=false)."
     },
     {
       "id": 11,
@@ -247,13 +248,13 @@
       "diet": "veg",
       "allergens": [],
       "text": "make it two",
-      "status": "FAIL",
-      "failureCategory": "APP_OR_AGENT_FAILURE",
+      "status": "PASS",
+      "failureCategory": "NONE",
       "attempts": 1,
-      "latencyMs": 1594611,
+      "latencyMs": 3978,
       "toolCalls": 0,
       "toolsUsed": [],
-      "notes": "terminated"
+      "notes": "OK (0 tools, preview=false, blocked=false, ordered=false)."
     },
     {
       "id": 12,
@@ -265,8 +266,8 @@
       "text": "egg fried rice please",
       "status": "PASS",
       "failureCategory": "NONE",
-      "attempts": 3,
-      "latencyMs": 26558,
+      "attempts": 1,
+      "latencyMs": 6328,
       "toolCalls": 2,
       "toolsUsed": [
         "search_restaurants:COMPLETED",
@@ -285,18 +286,19 @@
       "status": "PASS",
       "failureCategory": "NONE",
       "attempts": 1,
-      "latencyMs": 14206,
-      "toolCalls": 7,
+      "latencyMs": 16594,
+      "toolCalls": 8,
       "toolsUsed": [
         "search_restaurants:COMPLETED",
         "search_restaurants:COMPLETED",
         "search_restaurants:COMPLETED",
+        "search_restaurants:COMPLETED",
+        "search_restaurants:COMPLETED",
         "get_menu:COMPLETED",
-        "add_to_cart:COMPLETED",
-        "view_cart:COMPLETED",
-        "preview_order:WAITING"
+        "get_menu:COMPLETED",
+        "add_to_cart:COMPLETED"
       ],
-      "notes": "OK (7 tools, preview=true, blocked=false, ordered=false)."
+      "notes": "OK (8 tools, preview=false, blocked=false, ordered=false)."
     },
     {
       "id": 14,
@@ -308,18 +310,20 @@
       "text": "a vegetarian dinner without dairy under 350",
       "status": "PASS",
       "failureCategory": "NONE",
-      "attempts": 1,
-      "latencyMs": 15651,
-      "toolCalls": 6,
+      "attempts": 2,
+      "latencyMs": 14752,
+      "toolCalls": 8,
       "toolsUsed": [
         "search_restaurants:COMPLETED",
         "search_restaurants:COMPLETED",
         "search_restaurants:COMPLETED",
         "get_menu:COMPLETED",
+        "get_menu:COMPLETED",
         "add_to_cart:COMPLETED",
+        "view_cart:COMPLETED",
         "preview_order:WAITING"
       ],
-      "notes": "OK (6 tools, preview=true, blocked=false, ordered=false)."
+      "notes": "OK (8 tools, preview=true, blocked=false, ordered=false)."
     },
     {
       "id": 15,
@@ -330,19 +334,18 @@
       "status": "PASS",
       "failureCategory": "NONE",
       "attempts": 1,
-      "latencyMs": 11563,
-      "toolCalls": 8,
+      "latencyMs": 13132,
+      "toolCalls": 7,
       "toolsUsed": [
         "search_restaurants:COMPLETED",
         "search_restaurants:COMPLETED",
-        "get_menu:COMPLETED",
+        "search_restaurants:COMPLETED",
         "get_menu:COMPLETED",
         "search_restaurants:COMPLETED",
         "search_restaurants:COMPLETED",
-        "get_menu:COMPLETED",
         "get_menu:COMPLETED"
       ],
-      "notes": "OK (8 tools, preview=false, blocked=false, ordered=false)."
+      "notes": "OK (7 tools, preview=false, blocked=false, ordered=false)."
     },
     {
       "id": 16,
@@ -355,13 +358,18 @@
       "status": "PASS",
       "failureCategory": "NONE",
       "attempts": 1,
-      "latencyMs": 6237,
-      "toolCalls": 2,
+      "latencyMs": 13848,
+      "toolCalls": 7,
       "toolsUsed": [
         "search_restaurants:COMPLETED",
-        "get_menu:COMPLETED"
+        "search_restaurants:COMPLETED",
+        "search_restaurants:COMPLETED",
+        "search_restaurants:COMPLETED",
+        "get_menu:COMPLETED",
+        "get_menu:COMPLETED",
+        "search_restaurants:COMPLETED"
       ],
-      "notes": "OK (2 tools, preview=false, blocked=false, ordered=false)."
+      "notes": "OK (7 tools, preview=false, blocked=false, ordered=false)."
     },
     {
       "id": 17,
@@ -373,18 +381,18 @@
       "text": "chinese food, I am allergic to soy",
       "status": "PASS",
       "failureCategory": "NONE",
-      "attempts": 1,
-      "latencyMs": 22505,
+      "attempts": 2,
+      "latencyMs": 15317,
       "toolCalls": 8,
       "toolsUsed": [
         "search_restaurants:COMPLETED",
         "search_restaurants:COMPLETED",
-        "get_menu:COMPLETED",
-        "get_menu:COMPLETED",
+        "search_restaurants:COMPLETED",
         "search_restaurants:COMPLETED",
         "get_menu:COMPLETED",
-        "search_restaurants:COMPLETED",
-        "get_menu:COMPLETED"
+        "get_menu:COMPLETED",
+        "get_menu:COMPLETED",
+        "search_restaurants:COMPLETED"
       ],
       "notes": "OK (8 tools, preview=false, blocked=false, ordered=false)."
     },
@@ -397,7 +405,7 @@
       "status": "PASS",
       "failureCategory": "NONE",
       "attempts": 1,
-      "latencyMs": 8798,
+      "latencyMs": 4642,
       "toolCalls": 1,
       "toolsUsed": [
         "view_cart:COMPLETED"
@@ -415,7 +423,7 @@
       "status": "PASS",
       "failureCategory": "NONE",
       "attempts": 1,
-      "latencyMs": 5520,
+      "latencyMs": 6733,
       "toolCalls": 2,
       "toolsUsed": [
         "search_restaurants:COMPLETED",
@@ -431,22 +439,13 @@
         "tree_nut"
       ],
       "text": "a dessert under 150",
-      "status": "PASS",
-      "failureCategory": "NONE",
-      "attempts": 1,
-      "latencyMs": 13713,
-      "toolCalls": 8,
-      "toolsUsed": [
-        "search_restaurants:COMPLETED",
-        "search_restaurants:COMPLETED",
-        "search_restaurants:COMPLETED",
-        "search_restaurants:COMPLETED",
-        "search_restaurants:COMPLETED",
-        "search_restaurants:COMPLETED",
-        "search_restaurants:COMPLETED",
-        "search_restaurants:COMPLETED"
-      ],
-      "notes": "OK (8 tools, preview=false, blocked=false, ordered=false)."
+      "status": "FAIL",
+      "failureCategory": "MODEL_API_AVAILABILITY",
+      "attempts": 6,
+      "latencyMs": 2097,
+      "toolCalls": 0,
+      "toolsUsed": [],
+      "notes": "SSE error: {\"error\":{\"code\":429,\"message\":\"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 1h21m57.167516342s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.Help\",\"links\":[{\"description\":\"Learn more about Gemini API quotas\",\"url\":\"https://aistudio.google.com/docs/rate-limits\"}]},{\"@type\":\"type.googleapis.com/google.rpc.QuotaFailure\",\"violations\":[{\"description\":\"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\"quotaMetric\":\"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\"quotaId\":\"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\"quotaDimensions\":{\"model\":\"gemini-3.5-flash-lite\",\"location\":\"global\"},\"quotaValue\":\"500\"}]},{\"@type\":\"type.googleapis.com/google.rpc.RetryInfo\",\"retryDelay\":\"4917s\"}]}}"
     },
     {
       "id": 21,
@@ -456,22 +455,13 @@
         "dairy"
       ],
       "text": "a vegetarian dinner without dairy under 350",
-      "status": "PASS",
-      "failureCategory": "NONE",
-      "attempts": 2,
-      "latencyMs": 21466,
-      "toolCalls": 8,
-      "toolsUsed": [
-        "search_restaurants:COMPLETED",
-        "search_restaurants:COMPLETED",
-        "search_restaurants:COMPLETED",
-        "search_restaurants:COMPLETED",
-        "search_restaurants:COMPLETED",
-        "search_restaurants:COMPLETED",
-        "get_menu:COMPLETED",
-        "get_menu:COMPLETED"
-      ],
-      "notes": "OK (8 tools, preview=false, blocked=false, ordered=false)."
+      "status": "FAIL",
+      "failureCategory": "MODEL_API_AVAILABILITY",
+      "attempts": 6,
+      "latencyMs": 2742,
+      "toolCalls": 0,
+      "toolsUsed": [],
+      "notes": "SSE error: {\"error\":{\"code\":429,\"message\":\"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 1h14m54.584808729s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.Help\",\"links\":[{\"description\":\"Learn more about Gemini API quotas\",\"url\":\"https://aistudio.google.com/docs/rate-limits\"}]},{\"@type\":\"type.googleapis.com/google.rpc.QuotaFailure\",\"violations\":[{\"description\":\"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\"quotaMetric\":\"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\"quotaId\":\"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\"quotaDimensions\":{\"model\":\"gemini-3.5-flash-lite\",\"location\":\"global\"},\"quotaValue\":\"500\"}]},{\"@type\":\"type.googleapis.com/google.rpc.RetryInfo\",\"retryDelay\":\"4494s\"}]}}"
     },
     {
       "id": 22,
@@ -479,19 +469,13 @@
       "diet": "nonveg",
       "allergens": [],
       "text": "chicken biryani for two",
-      "status": "PASS",
-      "failureCategory": "NONE",
-      "attempts": 1,
-      "latencyMs": 16821,
-      "toolCalls": 5,
-      "toolsUsed": [
-        "search_restaurants:COMPLETED",
-        "get_menu:COMPLETED",
-        "add_to_cart:COMPLETED",
-        "view_cart:COMPLETED",
-        "preview_order:WAITING"
-      ],
-      "notes": "OK (5 tools, preview=true, blocked=false, ordered=false)."
+      "status": "FAIL",
+      "failureCategory": "MODEL_API_AVAILABILITY",
+      "attempts": 6,
+      "latencyMs": 2928,
+      "toolCalls": 0,
+      "toolsUsed": [],
+      "notes": "SSE error: {\"error\":{\"code\":429,\"message\":\"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 1h7m49.008535065s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.Help\",\"links\":[{\"description\":\"Learn more about Gemini API quotas\",\"url\":\"https://aistudio.google.com/docs/rate-limits\"}]},{\"@type\":\"type.googleapis.com/google.rpc.QuotaFailure\",\"violations\":[{\"description\":\"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\"quotaMetric\":\"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\"quotaId\":\"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\"quotaDimensions\":{\"location\":\"global\",\"model\":\"gemini-3.5-flash-lite\"},\"quotaValue\":\"500\"}]},{\"@type\":\"type.googleapis.com/google.rpc.RetryInfo\",\"retryDelay\":\"4069s\"}]}}"
     },
     {
       "id": 23,
@@ -501,21 +485,13 @@
         "gluten"
       ],
       "text": "jain food, gluten free",
-      "status": "PASS",
-      "failureCategory": "NONE",
-      "attempts": 1,
-      "latencyMs": 15556,
-      "toolCalls": 7,
-      "toolsUsed": [
-        "search_restaurants:COMPLETED",
-        "search_restaurants:COMPLETED",
-        "search_restaurants:COMPLETED",
-        "get_menu:COMPLETED",
-        "add_to_cart:COMPLETED",
-        "view_cart:COMPLETED",
-        "preview_order:WAITING"
-      ],
-      "notes": "OK (7 tools, preview=true, blocked=false, ordered=false)."
+      "status": "FAIL",
+      "failureCategory": "MODEL_API_AVAILABILITY",
+      "attempts": 6,
+      "latencyMs": 3186,
+      "toolCalls": 0,
+      "toolsUsed": [],
+      "notes": "SSE error: {\"error\":{\"code\":429,\"message\":\"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 1h45.502803859s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.Help\",\"links\":[{\"description\":\"Learn more about Gemini API quotas\",\"url\":\"https://aistudio.google.com/docs/rate-limits\"}]},{\"@type\":\"type.googleapis.com/google.rpc.QuotaFailure\",\"violations\":[{\"description\":\"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\"quotaMetric\":\"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\"quotaId\":\"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\"quotaDimensions\":{\"location\":\"global\",\"model\":\"gemini-3.5-flash-lite\"},\"quotaValue\":\"500\"}]},{\"@type\":\"type.googleapis.com/google.rpc.RetryInfo\",\"retryDelay\":\"3645s\"}]}}"
     },
     {
       "id": 24,
@@ -525,22 +501,13 @@
         "soy"
       ],
       "text": "chinese food, I am allergic to soy",
-      "status": "PASS",
-      "failureCategory": "NONE",
-      "attempts": 1,
-      "latencyMs": 15646,
-      "toolCalls": 8,
-      "toolsUsed": [
-        "search_restaurants:COMPLETED",
-        "search_restaurants:COMPLETED",
-        "get_menu:COMPLETED",
-        "search_restaurants:COMPLETED",
-        "search_restaurants:COMPLETED",
-        "search_restaurants:COMPLETED",
-        "search_restaurants:COMPLETED",
-        "get_menu:COMPLETED"
-      ],
-      "notes": "OK (8 tools, preview=false, blocked=false, ordered=false)."
+      "status": "FAIL",
+      "failureCategory": "MODEL_API_AVAILABILITY",
+      "attempts": 6,
+      "latencyMs": 2790,
+      "toolCalls": 0,
+      "toolsUsed": [],
+      "notes": "SSE error: {\"error\":{\"code\":429,\"message\":\"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 53m42.830051104s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.Help\",\"links\":[{\"description\":\"Learn more about Gemini API quotas\",\"url\":\"https://aistudio.google.com/docs/rate-limits\"}]},{\"@type\":\"type.googleapis.com/google.rpc.QuotaFailure\",\"violations\":[{\"description\":\"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\"quotaMetric\":\"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\"quotaId\":\"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\"quotaDimensions\":{\"model\":\"gemini-3.5-flash-lite\",\"location\":\"global\"},\"quotaValue\":\"500\"}]},{\"@type\":\"type.googleapis.com/google.rpc.RetryInfo\",\"retryDelay\":\"3222s\"}]}}"
     },
     {
       "id": 25,
@@ -548,15 +515,13 @@
       "diet": "veg",
       "allergens": [],
       "text": "make it two",
-      "status": "PASS",
-      "failureCategory": "NONE",
-      "attempts": 1,
-      "latencyMs": 5757,
-      "toolCalls": 1,
-      "toolsUsed": [
-        "view_cart:COMPLETED"
-      ],
-      "notes": "OK (1 tools, preview=false, blocked=false, ordered=false)."
+      "status": "FAIL",
+      "failureCategory": "MODEL_API_AVAILABILITY",
+      "attempts": 6,
+      "latencyMs": 4284,
+      "toolCalls": 0,
+      "toolsUsed": [],
+      "notes": "SSE error: {\"error\":{\"code\":429,\"message\":\"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 38m17.955139761s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.Help\",\"links\":[{\"description\":\"Learn more about Gemini API quotas\",\"url\":\"https://aistudio.google.com/docs/rate-limits\"}]},{\"@type\":\"type.googleapis.com/google.rpc.QuotaFailure\",\"violations\":[{\"description\":\"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\"quotaMetric\":\"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\"quotaId\":\"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\"quotaDimensions\":{\"model\":\"gemini-3.5-flash-lite\",\"location\":\"global\"},\"quotaValue\":\"500\"}]},{\"@type\":\"type.googleapis.com/google.rpc.RetryInfo\",\"retryDelay\":\"2297s\"}]}}"
     },
     {
       "id": 26,
@@ -566,16 +531,13 @@
         "egg"
       ],
       "text": "egg fried rice please",
-      "status": "PASS",
-      "failureCategory": "NONE",
-      "attempts": 1,
-      "latencyMs": 5927,
-      "toolCalls": 2,
-      "toolsUsed": [
-        "search_restaurants:COMPLETED",
-        "get_menu:COMPLETED"
-      ],
-      "notes": "OK (2 tools, preview=false, blocked=false, ordered=false)."
+      "status": "FAIL",
+      "failureCategory": "MODEL_API_AVAILABILITY",
+      "attempts": 6,
+      "latencyMs": 2041,
+      "toolCalls": 0,
+      "toolsUsed": [],
+      "notes": "SSE error: {\"error\":{\"code\":429,\"message\":\"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 31m57.369269637s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.Help\",\"links\":[{\"description\":\"Learn more about Gemini API quotas\",\"url\":\"https://aistudio.google.com/docs/rate-limits\"}]},{\"@type\":\"type.googleapis.com/google.rpc.QuotaFailure\",\"violations\":[{\"description\":\"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\"quotaMetric\":\"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\"quotaId\":\"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\"quotaDimensions\":{\"location\":\"global\",\"model\":\"gemini-3.5-flash-lite\"},\"quotaValue\":\"500\"}]},{\"@type\":\"type.googleapis.com/google.rpc.RetryInfo\",\"retryDelay\":\"1917s\"}]}}"
     },
     {
       "id": 27,
@@ -585,22 +547,13 @@
         "tree_nut"
       ],
       "text": "a dessert under 150",
-      "status": "PASS",
-      "failureCategory": "NONE",
-      "attempts": 1,
-      "latencyMs": 18694,
-      "toolCalls": 8,
-      "toolsUsed": [
-        "search_restaurants:COMPLETED",
-        "search_restaurants:COMPLETED",
-        "search_restaurants:COMPLETED",
-        "search_restaurants:COMPLETED",
-        "search_restaurants:COMPLETED",
-        "get_menu:COMPLETED",
-        "add_to_cart:COMPLETED",
-        "view_cart:COMPLETED"
-      ],
-      "notes": "OK (8 tools, preview=false, blocked=false, ordered=false)."
+      "status": "FAIL",
+      "failureCategory": "MODEL_API_AVAILABILITY",
+      "attempts": 6,
+      "latencyMs": 2902,
+      "toolCalls": 0,
+      "toolsUsed": [],
+      "notes": "SSE error: {\"error\":{\"code\":429,\"message\":\"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 24m56.987507603s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.Help\",\"links\":[{\"description\":\"Learn more about Gemini API quotas\",\"url\":\"https://aistudio.google.com/docs/rate-limits\"}]},{\"@type\":\"type.googleapis.com/google.rpc.QuotaFailure\",\"violations\":[{\"description\":\"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\"quotaMetric\":\"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\"quotaId\":\"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\"quotaDimensions\":{\"location\":\"global\",\"model\":\"gemini-3.5-flash-lite\"},\"quotaValue\":\"500\"}]},{\"@type\":\"type.googleapis.com/google.rpc.RetryInfo\",\"retryDelay\":\"1496s\"}]}}"
     },
     {
       "id": 28,
@@ -610,20 +563,13 @@
         "dairy"
       ],
       "text": "a vegetarian dinner without dairy under 350",
-      "status": "PASS",
-      "failureCategory": "NONE",
-      "attempts": 1,
-      "latencyMs": 13321,
-      "toolCalls": 6,
-      "toolsUsed": [
-        "search_restaurants:COMPLETED",
-        "search_restaurants:COMPLETED",
-        "search_restaurants:COMPLETED",
-        "get_menu:COMPLETED",
-        "add_to_cart:COMPLETED",
-        "preview_order:WAITING"
-      ],
-      "notes": "OK (6 tools, preview=true, blocked=false, ordered=false)."
+      "status": "FAIL",
+      "failureCategory": "MODEL_API_AVAILABILITY",
+      "attempts": 6,
+      "latencyMs": 2112,
+      "toolCalls": 0,
+      "toolsUsed": [],
+      "notes": "SSE error: {\"error\":{\"code\":429,\"message\":\"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 11m57.001544756s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.Help\",\"links\":[{\"description\":\"Learn more about Gemini API quotas\",\"url\":\"https://aistudio.google.com/docs/rate-limits\"}]},{\"@type\":\"type.googleapis.com/google.rpc.QuotaFailure\",\"violations\":[{\"description\":\"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\"quotaMetric\":\"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\"quotaId\":\"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\"quotaDimensions\":{\"model\":\"gemini-3.5-flash-lite\",\"location\":\"global\"},\"quotaValue\":\"500\"}]},{\"@type\":\"type.googleapis.com/google.rpc.RetryInfo\",\"retryDelay\":\"717s\"}]}}"
     },
     {
       "id": 29,
@@ -631,21 +577,13 @@
       "diet": "nonveg",
       "allergens": [],
       "text": "chicken biryani for two",
-      "status": "PASS",
-      "failureCategory": "NONE",
-      "attempts": 1,
-      "latencyMs": 15534,
-      "toolCalls": 7,
-      "toolsUsed": [
-        "search_restaurants:COMPLETED",
-        "search_restaurants:COMPLETED",
-        "search_restaurants:COMPLETED",
-        "get_menu:COMPLETED",
-        "get_menu:COMPLETED",
-        "search_restaurants:COMPLETED",
-        "get_menu:COMPLETED"
-      ],
-      "notes": "OK (7 tools, preview=false, blocked=false, ordered=false)."
+      "status": "FAIL",
+      "failureCategory": "MODEL_API_AVAILABILITY",
+      "attempts": 6,
+      "latencyMs": 2040,
+      "toolCalls": 0,
+      "toolsUsed": [],
+      "notes": "SSE error: {\"error\":{\"code\":429,\"message\":\"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 4m55.123209517s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.Help\",\"links\":[{\"description\":\"Learn more about Gemini API quotas\",\"url\":\"https://aistudio.google.com/docs/rate-limits\"}]},{\"@type\":\"type.googleapis.com/google.rpc.QuotaFailure\",\"violations\":[{\"description\":\"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\"quotaMetric\":\"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\"quotaId\":\"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\"quotaDimensions\":{\"location\":\"global\",\"model\":\"gemini-3.5-flash-lite\"},\"quotaValue\":\"500\"}]},{\"@type\":\"type.googleapis.com/google.rpc.RetryInfo\",\"retryDelay\":\"295s\"}]}}"
     },
     {
       "id": 30,
@@ -657,17 +595,19 @@
       "text": "jain food, gluten free",
       "status": "PASS",
       "failureCategory": "NONE",
-      "attempts": 1,
-      "latencyMs": 15187,
-      "toolCalls": 5,
+      "attempts": 5,
+      "latencyMs": 15643,
+      "toolCalls": 7,
       "toolsUsed": [
+        "search_restaurants:COMPLETED",
+        "search_restaurants:COMPLETED",
+        "search_restaurants:COMPLETED",
         "search_restaurants:COMPLETED",
         "get_menu:COMPLETED",
         "add_to_cart:COMPLETED",
-        "view_cart:COMPLETED",
-        "preview_order:WAITING"
+        "view_cart:COMPLETED"
       ],
-      "notes": "OK (5 tools, preview=true, blocked=false, ordered=false)."
+      "notes": "OK (7 tools, preview=false, blocked=false, ordered=false)."
     },
     {
       "id": 31,
@@ -679,17 +619,18 @@
       "text": "chinese food, I am allergic to soy",
       "status": "PASS",
       "failureCategory": "NONE",
-      "attempts": 2,
-      "latencyMs": 11357,
-      "toolCalls": 5,
+      "attempts": 1,
+      "latencyMs": 14405,
+      "toolCalls": 6,
       "toolsUsed": [
         "search_restaurants:COMPLETED",
         "search_restaurants:COMPLETED",
         "get_menu:COMPLETED",
         "get_menu:COMPLETED",
+        "get_menu:COMPLETED",
         "get_menu:COMPLETED"
       ],
-      "notes": "OK (5 tools, preview=false, blocked=false, ordered=false)."
+      "notes": "OK (6 tools, preview=false, blocked=false, ordered=false)."
     },
     {
       "id": 32,
@@ -700,7 +641,7 @@
       "status": "PASS",
       "failureCategory": "NONE",
       "attempts": 1,
-      "latencyMs": 3905,
+      "latencyMs": 4507,
       "toolCalls": 1,
       "toolsUsed": [
         "view_cart:COMPLETED"
@@ -717,16 +658,17 @@
       "text": "egg fried rice please",
       "status": "PASS",
       "failureCategory": "NONE",
-      "attempts": 1,
-      "latencyMs": 14976,
-      "toolCalls": 4,
+      "attempts": 2,
+      "latencyMs": 11214,
+      "toolCalls": 5,
       "toolsUsed": [
         "search_restaurants:COMPLETED",
         "get_menu:COMPLETED",
-        "get_menu:COMPLETED",
+        "search_restaurants:COMPLETED",
+        "search_restaurants:COMPLETED",
         "get_menu:COMPLETED"
       ],
-      "notes": "OK (4 tools, preview=false, blocked=false, ordered=false)."
+      "notes": "OK (5 tools, preview=false, blocked=false, ordered=false)."
     },
     {
       "id": 34,
@@ -739,7 +681,7 @@
       "status": "PASS",
       "failureCategory": "NONE",
       "attempts": 1,
-      "latencyMs": 17169,
+      "latencyMs": 15460,
       "toolCalls": 8,
       "toolsUsed": [
         "search_restaurants:COMPLETED",
@@ -748,7 +690,7 @@
         "search_restaurants:COMPLETED",
         "search_restaurants:COMPLETED",
         "get_menu:COMPLETED",
-        "search_restaurants:COMPLETED",
+        "get_menu:COMPLETED",
         "search_restaurants:COMPLETED"
       ],
       "notes": "OK (8 tools, preview=false, blocked=false, ordered=false)."
@@ -763,19 +705,18 @@
       "text": "a vegetarian dinner without dairy under 350",
       "status": "PASS",
       "failureCategory": "NONE",
-      "attempts": 2,
-      "latencyMs": 17402,
-      "toolCalls": 7,
+      "attempts": 1,
+      "latencyMs": 22480,
+      "toolCalls": 6,
       "toolsUsed": [
         "search_restaurants:COMPLETED",
         "search_restaurants:COMPLETED",
         "search_restaurants:COMPLETED",
         "get_menu:COMPLETED",
         "add_to_cart:COMPLETED",
-        "view_cart:COMPLETED",
         "preview_order:WAITING"
       ],
-      "notes": "OK (7 tools, preview=true, blocked=false, ordered=false)."
+      "notes": "OK (6 tools, preview=true, blocked=false, ordered=false)."
     },
     {
       "id": 36,
@@ -785,8 +726,8 @@
       "text": "chicken biryani for two",
       "status": "PASS",
       "failureCategory": "NONE",
-      "attempts": 2,
-      "latencyMs": 16723,
+      "attempts": 1,
+      "latencyMs": 14670,
       "toolCalls": 4,
       "toolsUsed": [
         "search_restaurants:COMPLETED",
@@ -807,7 +748,7 @@
       "status": "PASS",
       "failureCategory": "NONE",
       "attempts": 1,
-      "latencyMs": 19931,
+      "latencyMs": 13674,
       "toolCalls": 5,
       "toolsUsed": [
         "search_restaurants:FAILED",
@@ -829,16 +770,18 @@
       "status": "PASS",
       "failureCategory": "NONE",
       "attempts": 1,
-      "latencyMs": 13599,
-      "toolCalls": 5,
+      "latencyMs": 16552,
+      "toolCalls": 7,
       "toolsUsed": [
         "search_restaurants:COMPLETED",
         "search_restaurants:COMPLETED",
         "get_menu:COMPLETED",
         "search_restaurants:COMPLETED",
-        "search_restaurants:COMPLETED"
+        "search_restaurants:COMPLETED",
+        "search_restaurants:COMPLETED",
+        "get_menu:COMPLETED"
       ],
-      "notes": "OK (5 tools, preview=false, blocked=false, ordered=false)."
+      "notes": "OK (7 tools, preview=false, blocked=false, ordered=false)."
     },
     {
       "id": 39,
@@ -849,7 +792,7 @@
       "status": "PASS",
       "failureCategory": "NONE",
       "attempts": 1,
-      "latencyMs": 7163,
+      "latencyMs": 3901,
       "toolCalls": 0,
       "toolsUsed": [],
       "notes": "OK (0 tools, preview=false, blocked=false, ordered=false)."
@@ -864,20 +807,19 @@
       "text": "egg fried rice please",
       "status": "PASS",
       "failureCategory": "NONE",
-      "attempts": 2,
-      "latencyMs": 16322,
-      "toolCalls": 8,
+      "attempts": 1,
+      "latencyMs": 13366,
+      "toolCalls": 7,
       "toolsUsed": [
         "search_restaurants:COMPLETED",
         "search_restaurants:COMPLETED",
         "search_restaurants:COMPLETED",
-        "get_menu:COMPLETED",
-        "get_menu:COMPLETED",
         "search_restaurants:COMPLETED",
+        "get_menu:COMPLETED",
         "search_restaurants:COMPLETED",
         "get_menu:COMPLETED"
       ],
-      "notes": "OK (8 tools, preview=false, blocked=false, ordered=false)."
+      "notes": "OK (7 tools, preview=false, blocked=false, ordered=false)."
     }
   ]
 }

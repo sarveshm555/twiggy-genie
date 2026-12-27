@@ -21,6 +21,8 @@ npm-debug.log*
 backend/eval-results/*
 !backend/eval-results/latest-report.md
 !backend/eval-results/latest-report.json
+!backend/eval-results/baseline-39-of-40-report.md
+!backend/eval-results/baseline-39-of-40-report.json
 coverage/
 
 # OS / Editor
