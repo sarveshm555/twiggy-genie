@@ -15,8 +15,8 @@ export function SpiceIndicator({ level = 0, showLabel = false }) {
             key={i}
             className={`h-3 w-3 ${
               i < clamped
-                ? 'fill-spice-500 text-spice-600'
-                : 'fill-transparent text-parchment'
+                ? 'fill-flame-500 text-flame-500'
+                : 'fill-transparent text-white/15'
             }`}
           />
         ))}

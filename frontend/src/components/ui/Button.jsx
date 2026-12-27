@@ -1,4 +1,5 @@
 import { Loader2 } from 'lucide-react';
+import { motion } from 'framer-motion';
 
 export function Button({
   children,
@@ -12,15 +13,15 @@ export function Button({
 }) {
   const variants = {
     primary:
-      'bg-spice-600 text-white shadow-soft hover:bg-spice-700 border border-transparent',
+      'bg-gradient-to-r from-flame-500 to-amber-500 text-white shadow-glow hover:brightness-110 border border-white/15',
     secondary:
-      'bg-card text-espresso border border-parchment hover:border-walnut/30 hover:bg-cream/60',
+      'bg-elevated text-white border border-white/10 hover:border-white/25 hover:bg-white/10',
     ghost:
-      'bg-transparent text-walnut border border-transparent hover:bg-cream hover:text-espresso',
+      'bg-transparent text-muted border border-transparent hover:bg-white/[0.06] hover:text-white',
     danger:
-      'bg-crimson-600 text-white border border-transparent hover:bg-crimson-700 shadow-soft',
-    outlineSpice:
-      'bg-spice-50 text-spice-700 border border-spice-200 hover:bg-spice-100',
+      'bg-danger-600 text-white border border-danger-400/30 hover:bg-danger-500 shadow-card',
+    outlineFlame:
+      'bg-flame-500/15 text-flame-400 border border-flame-500/35 hover:bg-flame-500/25',
   };
 
   const sizes = {
@@ -30,14 +31,16 @@ export function Button({
   };
 
   return (
-    <button
+    <motion.button
+      whileHover={disabled || loading ? undefined : { y: -1 }}
+      whileTap={disabled || loading ? undefined : { scale: 0.97 }}
       type={type}
       disabled={disabled || loading}
-      className={`inline-flex items-center justify-center font-semibold transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 ${variants[variant]} ${sizes[size]} ${className}`}
+      className={`inline-flex items-center justify-center font-semibold transition duration-200 disabled:cursor-not-allowed disabled:opacity-45 disabled:shadow-none ${variants[variant] || variants.primary} ${sizes[size]} ${className}`}
       {...props}
     >
       {loading && <Loader2 className="h-4 w-4 animate-spin" />}
       {children}
-    </button>
+    </motion.button>
   );
 }

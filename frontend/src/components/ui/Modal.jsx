@@ -11,23 +11,23 @@ export function Modal({ open, onClose, title, subtitle, children, maxWidth = 'ma
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="absolute inset-0 bg-espresso/45 backdrop-blur-[2px]"
+            className="absolute inset-0 bg-black/75 backdrop-blur-sm"
           />
           <motion.div
-            initial={{ opacity: 0, scale: 0.96, y: 8 }}
+            initial={{ opacity: 0, scale: 0.96, y: 10 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.97, y: 6 }}
-            transition={{ duration: 0.2, ease: 'easeOut' }}
-            className={`relative w-full ${maxWidth} overflow-hidden rounded-3xl border border-parchment bg-card shadow-elevated`}
+            transition={{ duration: 0.22, ease: 'easeOut' }}
+            className={`relative w-full ${maxWidth} overflow-hidden rounded-3xl border border-white/15 bg-surface shadow-elevated`}
           >
-            <div className="flex items-start justify-between border-b border-parchment px-6 py-4">
+            <div className="flex items-start justify-between border-b border-white/10 px-6 py-4">
               <div>
-                <h3 className="font-display text-xl font-semibold text-espresso">{title}</h3>
+                <h3 className="font-display text-xl font-semibold text-white">{title}</h3>
                 {subtitle && <p className="mt-0.5 text-sm text-muted">{subtitle}</p>}
               </div>
               <button
                 onClick={onClose}
-                className="rounded-xl p-1.5 text-muted transition hover:bg-cream hover:text-espresso"
+                className="rounded-xl p-1.5 text-muted transition hover:bg-white/10 hover:text-white"
                 aria-label="Close modal"
               >
                 <X className="h-5 w-5" />

@@ -1,14 +1,14 @@
 export function EmptyState({ icon: Icon, title, description, action, className = '' }) {
   return (
     <div
-      className={`flex flex-col items-center justify-center rounded-2xl border border-dashed border-parchment bg-cream/40 px-6 py-12 text-center ${className}`}
+      className={`glass-panel flex flex-col items-center justify-center border-dashed border-white/15 px-6 py-12 text-center ${className}`}
     >
       {Icon && (
-        <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-card text-spice-600 shadow-soft">
+        <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl border border-flame-500/25 bg-flame-500/10 text-flame-400 shadow-glow">
           <Icon className="h-6 w-6" />
         </div>
       )}
-      <h3 className="font-display text-lg font-semibold text-espresso">{title}</h3>
+      <h3 className="font-display text-lg font-semibold text-white">{title}</h3>
       {description && (
         <p className="mt-1.5 max-w-md text-sm text-muted">{description}</p>
       )}
@@ -19,6 +19,6 @@ export function EmptyState({ icon: Icon, title, description, action, className =
 
 export function Skeleton({ className = '' }) {
   return (
-    <div className={`animate-pulse rounded-xl bg-cream ${className}`} />
+    <div className={`animate-pulse rounded-2xl bg-white/[0.06] ${className}`} />
   );
 }

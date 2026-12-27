@@ -13,11 +13,11 @@ export function OrderPreviewCard({ preview, onConfirm, confirming = false, onCan
   const canSubmit = !needsExtra || highValueAck;
 
   return (
-    <div className="rounded-2xl border border-spice-200 bg-card p-5 shadow-card">
-      <div className="flex items-start justify-between gap-2 border-b border-parchment pb-3">
-        <div>
-          <div className="flex items-center gap-2">
-            <Badge tone="spice">Awaiting confirmation</Badge>
+    <div className="glass-elevated border-flame-500/35 p-5 shadow-glow">
+      <div className="flex items-start justify-between gap-2 border-b border-white/10 pb-3">
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-center gap-1.5">
+            <Badge tone="flame">Awaiting confirmation</Badge>
             {preview.dietaryCheck?.passed && (
               <Badge tone="safe">
                 <ShieldCheck className="h-3 w-3" />
@@ -25,16 +25,16 @@ export function OrderPreviewCard({ preview, onConfirm, confirming = false, onCan
               </Badge>
             )}
           </div>
-          <h4 className="mt-2 font-display text-lg font-semibold text-espresso">
+          <h4 className="mt-2 font-display text-lg font-semibold text-white">
             {preview.restaurant?.name}
           </h4>
-          <p className="mt-0.5 font-mono text-[11px] text-muted">
+          <p className="mt-0.5 truncate font-mono text-[11px] text-muted">
             Confirmation ID: {preview.confirmationId}
           </p>
         </div>
-        <div className="text-right">
-          <div className="inline-flex items-center gap-1 rounded-full bg-cream px-2.5 py-1 text-xs font-medium text-espresso">
-            <Clock className="h-3.5 w-3.5 text-spice-600" />
+        <div className="shrink-0 text-right">
+          <div className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-canvas px-2.5 py-1 text-xs font-medium text-white">
+            <Clock className="h-3.5 w-3.5 text-flame-400" />
             {formatEta(preview.etaMinutes)}
           </div>
         </div>
@@ -44,24 +44,25 @@ export function OrderPreviewCard({ preview, onConfirm, confirming = false, onCan
         {preview.items?.map((item) => (
           <li
             key={item.dishId}
-            className="flex items-center justify-between text-sm text-espresso"
+            className="flex items-center justify-between text-sm text-white/90"
           >
             <span>
-              <span className="font-semibold">{item.quantity}×</span> {item.name}
+              <span className="font-mono font-semibold text-amber-400">{item.quantity}×</span>{' '}
+              {item.name}
             </span>
-            <span className="font-mono text-xs">{formatINR(item.lineTotal)}</span>
+            <span className="font-mono text-xs text-white">{formatINR(item.lineTotal)}</span>
           </li>
         ))}
       </ul>
 
-      <div className="space-y-1.5 border-t border-parchment pt-3 text-xs text-walnut">
+      <div className="space-y-1.5 border-t border-white/10 pt-3 text-xs text-muted">
         <div className="flex justify-between">
           <span>Subtotal</span>
-          <span className="font-mono">{formatINR(preview.pricing?.subtotal)}</span>
+          <span className="font-mono text-white">{formatINR(preview.pricing?.subtotal)}</span>
         </div>
         <div className="flex justify-between">
           <span>Delivery fee</span>
-          <span className="font-mono">
+          <span className="font-mono text-white">
             {preview.pricing?.deliveryFee === 0
               ? 'FREE'
               : formatINR(preview.pricing?.deliveryFee)}
@@ -69,17 +70,17 @@ export function OrderPreviewCard({ preview, onConfirm, confirming = false, onCan
         </div>
         <div className="flex justify-between">
           <span>GST (5%)</span>
-          <span className="font-mono">{formatINR(preview.pricing?.taxes)}</span>
+          <span className="font-mono text-white">{formatINR(preview.pricing?.taxes)}</span>
         </div>
-        <div className="flex justify-between border-t border-parchment pt-2 text-sm font-bold text-espresso">
+        <div className="flex justify-between border-t border-white/10 pt-2 text-sm font-bold text-white">
           <span>Total to pay</span>
-          <span className="font-mono">{formatINR(preview.pricing?.total)}</span>
+          <span className="font-mono text-amber-400">{formatINR(preview.pricing?.total)}</span>
         </div>
       </div>
 
       {preview.deliveryAddress && (
-        <div className="mt-3 flex items-start gap-2 rounded-xl bg-cream/60 px-3 py-2 text-xs text-walnut">
-          <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-spice-600" />
+        <div className="mt-3 flex items-start gap-2 rounded-xl border border-white/10 bg-canvas/60 px-3 py-2 text-xs text-muted">
+          <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-flame-400" />
           <span>{preview.deliveryAddress}</span>
         </div>
       )}
@@ -89,7 +90,7 @@ export function OrderPreviewCard({ preview, onConfirm, confirming = false, onCan
           {preview.warnings.map((w, i) => (
             <div
               key={i}
-              className="flex items-start gap-2 rounded-xl border border-saffron-100 bg-saffron-50 px-3 py-2 text-xs text-saffron-700"
+              className="flex items-start gap-2 rounded-xl border border-amber-500/35 bg-amber-500/10 px-3 py-2 text-xs text-amber-400"
             >
               <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
               <span>{w}</span>
@@ -99,16 +100,16 @@ export function OrderPreviewCard({ preview, onConfirm, confirming = false, onCan
       )}
 
       {needsExtra && (
-        <label className="mt-3 flex cursor-pointer items-start gap-2.5 rounded-xl border border-crimson-100 bg-crimson-50 px-3 py-2.5 text-xs text-crimson-700">
+        <label className="mt-3 flex cursor-pointer items-start gap-2.5 rounded-xl border border-danger-500/40 bg-danger-500/15 px-3 py-2.5 text-xs text-danger-400">
           <input
             type="checkbox"
             checked={highValueAck}
             onChange={(e) => setHighValueAck(e.target.checked)}
-            className="mt-0.5 accent-crimson-600"
+            className="mt-0.5 accent-flame-500"
           />
           <span>
             I explicitly confirm placing this high-value order exceeding ₹2,000 (
-            <strong>{formatINR(preview.pricing?.total)}</strong>).
+            <strong className="text-white">{formatINR(preview.pricing?.total)}</strong>).
           </span>
         </label>
       )}

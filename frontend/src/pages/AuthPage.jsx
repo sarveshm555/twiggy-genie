@@ -1,19 +1,22 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Sparkles, ShieldCheck, ArrowRight, Check } from 'lucide-react';
+import { ShieldCheck, ArrowRight, Check } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { useToast } from '../context/ToastContext';
 import { Button } from '../components/ui/Button';
+import { GenieOrb } from '../components/genie/GenieOrb';
 import { ALLERGEN_OPTIONS, formatAllergenLabel } from '../lib/format';
 
 const DIET_CHOICES = [
   { id: 'veg', label: 'Vegetarian', desc: 'Blocks meat, fish, and egg dishes' },
-  { id: 'jain', label: 'Jain', desc: 'Strict veg + no onion, garlic, or roots' },
+  { id: 'jain', label: 'Jain', desc: 'Strict veg + verified Jain only' },
   { id: 'eggetarian', label: 'Eggetarian', desc: 'Veg & egg allowed; blocks meat/fish' },
   { id: 'non_veg', label: 'Non-Veg', desc: 'All dishes subject to allergen checks' },
 ];
 
 export function AuthPage() {
   const { login, register } = useAuth();
+  const { pushToast } = useToast();
   const navigate = useNavigate();
 
   const [mode, setMode] = useState('register');
@@ -48,11 +51,13 @@ export function AuthPage() {
     try {
       if (mode === 'login') {
         await login(form.email, form.password);
+        pushToast({ title: 'Welcome back to Twiggy Genie', tone: 'success' });
       } else {
         await register({
           ...form,
           defaultBudget: Number(form.defaultBudget) || 500,
         });
+        pushToast({ title: 'Profile & guardrails initialized', tone: 'success' });
       }
       navigate('/genie');
     } catch (err) {
@@ -63,29 +68,29 @@ export function AuthPage() {
   };
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8">
+    <div className="ambient-mesh mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8">
       <div className="grid gap-10 lg:grid-cols-12">
         <div className="flex flex-col justify-center lg:col-span-5">
-          <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-spice-200 bg-spice-50 px-3 py-1 text-xs font-semibold text-spice-700">
-            <Sparkles className="h-3.5 w-3.5" />
+          <div className="inline-flex w-fit items-center gap-2.5 rounded-full border border-flame-500/30 bg-flame-500/10 px-3 py-1.5 text-xs font-semibold text-flame-400">
+            <GenieOrb size="sm" active />
             Personalized Guardrails
-          </span>
-          <h1 className="mt-4 font-display text-3xl font-bold text-espresso sm:text-4xl">
-            Your dietary rules live in code, not memory.
+          </div>
+          <h1 className="mt-5 font-display text-3xl font-bold text-white sm:text-4xl">
+            Your dietary rules live in backend code, not memory.
           </h1>
           <p className="mt-3 text-sm leading-relaxed text-muted">
             Every recommendation, cart addition, order preview, and MCP tool call automatically
             enforces your selected diet, allergen list, budget target, and city.
           </p>
 
-          <div className="mt-6 space-y-2.5 text-sm text-walnut">
+          <div className="mt-6 space-y-2.5 text-sm text-white/85">
             {[
               'Per-user isolated cart & order confirmation tokens',
               'Fail-closed allergen checks for unverified dishes',
-              'Extra approval required above ₹2,000',
+              'Extra explicit confirmation required above ₹2,000',
             ].map((point) => (
               <div key={point} className="flex items-start gap-2.5">
-                <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-leaf-600" />
+                <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-mint-400" />
                 <span>{point}</span>
               </div>
             ))}
@@ -93,8 +98,8 @@ export function AuthPage() {
         </div>
 
         <div className="lg:col-span-7">
-          <div className="rounded-3xl border border-parchment bg-card p-6 shadow-card sm:p-8">
-            <div className="mb-6 flex rounded-xl bg-cream p-1">
+          <div className="glass-elevated p-6 sm:p-8">
+            <div className="mb-6 flex rounded-xl border border-white/10 bg-canvas p-1">
               {[
                 { id: 'register', label: 'Create account' },
                 { id: 'login', label: 'Sign in' },
@@ -109,8 +114,8 @@ export function AuthPage() {
                   }}
                   className={`flex-1 rounded-lg py-2 text-sm font-semibold transition ${
                     mode === tab.id
-                      ? 'bg-card text-espresso shadow-soft'
-                      : 'text-muted hover:text-espresso'
+                      ? 'bg-gradient-to-r from-flame-500 to-amber-500 text-white shadow-glow'
+                      : 'text-muted hover:text-white'
                   }`}
                 >
                   {tab.label}
@@ -119,7 +124,7 @@ export function AuthPage() {
             </div>
 
             {error && (
-              <div className="mb-4 rounded-xl border border-crimson-100 bg-crimson-50 px-4 py-3 text-sm text-crimson-700">
+              <div className="mb-4 rounded-xl border border-danger-500/35 bg-danger-500/15 px-4 py-3 text-sm text-danger-400">
                 {error}
               </div>
             )}
@@ -128,7 +133,7 @@ export function AuthPage() {
               {mode === 'login' ? (
                 <>
                   <div>
-                    <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-muted">
+                    <label className="mb-1.5 block font-mono text-[11px] font-semibold uppercase tracking-wider text-muted">
                       Email
                     </label>
                     <input
@@ -136,12 +141,12 @@ export function AuthPage() {
                       required
                       value={form.email}
                       onChange={(e) => setForm({ ...form, email: e.target.value })}
-                      className="input-field"
+                      className="input-dark"
                       placeholder="you@example.com"
                     />
                   </div>
                   <div>
-                    <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-muted">
+                    <label className="mb-1.5 block font-mono text-[11px] font-semibold uppercase tracking-wider text-muted">
                       Password
                     </label>
                     <input
@@ -149,7 +154,7 @@ export function AuthPage() {
                       required
                       value={form.password}
                       onChange={(e) => setForm({ ...form, password: e.target.value })}
-                      className="input-field"
+                      className="input-dark"
                       placeholder="••••••••"
                     />
                   </div>
@@ -161,11 +166,11 @@ export function AuthPage() {
               ) : step === 1 ? (
                 <>
                   <div className="mb-2 flex items-center justify-between text-xs text-muted">
-                    <span className="font-semibold text-spice-700">Step 1 of 2 · Account</span>
+                    <span className="font-semibold text-flame-400">Step 1 of 2 · Account</span>
                     <span>Next: Food safety profile</span>
                   </div>
                   <div>
-                    <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-muted">
+                    <label className="mb-1.5 block font-mono text-[11px] font-semibold uppercase tracking-wider text-muted">
                       Full Name
                     </label>
                     <input
@@ -173,12 +178,12 @@ export function AuthPage() {
                       required
                       value={form.name}
                       onChange={(e) => setForm({ ...form, name: e.target.value })}
-                      className="input-field"
+                      className="input-dark"
                       placeholder="Aarav Nair"
                     />
                   </div>
                   <div>
-                    <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-muted">
+                    <label className="mb-1.5 block font-mono text-[11px] font-semibold uppercase tracking-wider text-muted">
                       Email
                     </label>
                     <input
@@ -186,12 +191,12 @@ export function AuthPage() {
                       required
                       value={form.email}
                       onChange={(e) => setForm({ ...form, email: e.target.value })}
-                      className="input-field"
+                      className="input-dark"
                       placeholder="aarav@example.com"
                     />
                   </div>
                   <div>
-                    <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-muted">
+                    <label className="mb-1.5 block font-mono text-[11px] font-semibold uppercase tracking-wider text-muted">
                       Password
                     </label>
                     <input
@@ -200,7 +205,7 @@ export function AuthPage() {
                       minLength={6}
                       value={form.password}
                       onChange={(e) => setForm({ ...form, password: e.target.value })}
-                      className="input-field"
+                      className="input-dark"
                       placeholder="At least 6 characters"
                     />
                   </div>
@@ -217,20 +222,20 @@ export function AuthPage() {
               ) : (
                 <>
                   <div className="mb-2 flex items-center justify-between text-xs text-muted">
-                    <span className="font-semibold text-spice-700">
+                    <span className="font-semibold text-flame-400">
                       Step 2 of 2 · Dietary & Safety Profile
                     </span>
                     <button
                       type="button"
                       onClick={() => setStep(1)}
-                      className="font-medium text-walnut hover:underline"
+                      className="font-medium text-white hover:underline"
                     >
                       Back
                     </button>
                   </div>
 
                   <div>
-                    <label className="mb-2 block text-xs font-semibold uppercase tracking-wider text-muted">
+                    <label className="mb-2 block font-mono text-[11px] font-semibold uppercase tracking-wider text-muted">
                       Dietary Preference
                     </label>
                     <div className="grid grid-cols-2 gap-2">
@@ -243,13 +248,13 @@ export function AuthPage() {
                             onClick={() => setForm({ ...form, diet: d.id })}
                             className={`rounded-xl border p-3 text-left transition ${
                               active
-                                ? 'border-spice-500 bg-spice-50'
-                                : 'border-parchment bg-ivory hover:bg-cream'
+                                ? 'border-flame-500/60 bg-flame-500/15 shadow-glow'
+                                : 'border-white/10 bg-canvas/70 hover:border-white/25'
                             }`}
                           >
-                            <span className="flex items-center justify-between text-sm font-semibold text-espresso">
+                            <span className="flex items-center justify-between text-sm font-semibold text-white">
                               {d.label}
-                              {active && <Check className="h-4 w-4 text-spice-600" />}
+                              {active && <Check className="h-4 w-4 text-flame-400" />}
                             </span>
                             <span className="mt-0.5 block text-[11px] text-muted">
                               {d.desc}
@@ -261,7 +266,7 @@ export function AuthPage() {
                   </div>
 
                   <div>
-                    <label className="mb-2 block text-xs font-semibold uppercase tracking-wider text-muted">
+                    <label className="mb-2 block font-mono text-[11px] font-semibold uppercase tracking-wider text-muted">
                       Allergens to Block (Fail-Closed)
                     </label>
                     <div className="flex flex-wrap gap-1.5">
@@ -274,8 +279,8 @@ export function AuthPage() {
                             onClick={() => toggleAllergen(a)}
                             className={`rounded-full border px-3 py-1 text-xs font-medium transition ${
                               active
-                                ? 'border-crimson-600 bg-crimson-50 text-crimson-700'
-                                : 'border-parchment bg-ivory text-walnut hover:bg-cream'
+                                ? 'border-danger-500/60 bg-danger-500/15 text-danger-400'
+                                : 'border-white/10 bg-elevated text-muted hover:text-white'
                             }`}
                           >
                             {formatAllergenLabel(a)}
@@ -287,7 +292,7 @@ export function AuthPage() {
 
                   <div className="grid gap-3 sm:grid-cols-2">
                     <div>
-                      <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-muted">
+                      <label className="mb-1.5 block font-mono text-[11px] font-semibold uppercase tracking-wider text-muted">
                         City
                       </label>
                       <input
@@ -295,12 +300,12 @@ export function AuthPage() {
                         required
                         value={form.city}
                         onChange={(e) => setForm({ ...form, city: e.target.value })}
-                        className="input-field"
+                        className="input-dark"
                         placeholder="Bengaluru"
                       />
                     </div>
                     <div>
-                      <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-muted">
+                      <label className="mb-1.5 block font-mono text-[11px] font-semibold uppercase tracking-wider text-muted">
                         Default Budget (₹)
                       </label>
                       <input
@@ -309,20 +314,20 @@ export function AuthPage() {
                         max={20000}
                         value={form.defaultBudget}
                         onChange={(e) => setForm({ ...form, defaultBudget: e.target.value })}
-                        className="input-field"
+                        className="input-dark"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-muted">
+                    <label className="mb-1.5 block font-mono text-[11px] font-semibold uppercase tracking-wider text-muted">
                       Delivery Address
                     </label>
                     <input
                       type="text"
                       value={form.address}
                       onChange={(e) => setForm({ ...form, address: e.target.value })}
-                      className="input-field"
+                      className="input-dark"
                       placeholder="Flat / Street / Landmark"
                     />
                   </div>

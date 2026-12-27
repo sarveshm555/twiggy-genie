@@ -5,15 +5,17 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #faf7f2;
-    color: #1f1a17;
+    background-color: #101010;
+    color: #ffffff;
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    color-scheme: dark;
   }
 
   body {
     min-height: 100vh;
-    background-color: #faf7f2;
-    color: #1f1a17;
+    background-color: #101010;
+    color: #ffffff;
+    overflow-x: hidden;
   }
 
   h1, h2, h3 {
@@ -23,35 +25,51 @@
 }
 
 @layer components {
-  .surface-card {
-    @apply rounded-2xl border border-parchment bg-card shadow-soft;
+  .glass-panel {
+    @apply rounded-2xl border border-white/[0.08] bg-surface/80 backdrop-blur-xl shadow-card;
   }
 
-  .surface-subtle {
-    @apply rounded-2xl border border-parchment/80 bg-cream/60;
+  .glass-elevated {
+    @apply rounded-2xl border border-white/[0.1] bg-elevated/85 backdrop-blur-xl shadow-elevated;
   }
 
-  .input-field {
-    @apply w-full rounded-xl border border-parchment bg-card px-4 py-2.5 text-sm text-espresso placeholder:text-muted/70 transition focus:border-spice-500 focus:outline-none focus:ring-2 focus:ring-spice-100;
+  .input-dark {
+    @apply w-full rounded-xl border border-white/10 bg-elevated/80 px-4 py-2.5 text-sm text-white placeholder:text-subtle transition focus:border-flame-500 focus:bg-elevated focus:outline-none focus:ring-2 focus:ring-flame-500/25;
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-spice-600 px-5 py-2.5 text-sm font-semibold text-white shadow-soft transition hover:bg-spice-700 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-flame-500 to-amber-500 px-5 py-2.5 text-sm font-semibold text-white shadow-glow transition duration-200 hover:brightness-110 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-45 disabled:shadow-none;
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-parchment bg-card px-4 py-2.5 text-sm font-semibold text-espresso transition hover:border-walnut/30 hover:bg-cream/60 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-elevated px-4 py-2.5 text-sm font-semibold text-white transition duration-200 hover:border-white/25 hover:bg-white/10 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-45;
   }
 
   .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-walnut transition hover:bg-cream hover:text-espresso disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-muted transition hover:bg-white/[0.06] hover:text-white disabled:opacity-45;
   }
 }
 
-/* Custom warm scrollbars */
+.ambient-mesh {
+  background-image:
+    radial-gradient(circle at 15% 15%, rgba(255, 104, 69, 0.14), transparent 36%),
+    radial-gradient(circle at 85% 10%, rgba(255, 179, 71, 0.11), transparent 34%),
+    radial-gradient(circle at 50% 95%, rgba(56, 201, 128, 0.06), transparent 40%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Dark studio scrollbars */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
 }
 
 ::-webkit-scrollbar-track {
@@ -59,10 +77,10 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #d8cbb8;
+  background: rgba(255, 255, 255, 0.14);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #bfae97;
+  background: rgba(255, 104, 69, 0.5);
 }
