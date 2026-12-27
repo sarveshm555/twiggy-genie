@@ -52,14 +52,17 @@ export function DashboardPage() {
         let list = data.restaurants || [];
 
         if (list.length === 0 && user?.profile?.city && !selectedCuisine && !query.trim()) {
+          const { data: citiesData } = await api.get('/restaurants/cities').catch(() => ({ data: { cities: [] } }));
+          const catalogCities = citiesData?.cities?.length ? citiesData.cities : ['Bengaluru'];
+          const fallbackCity = catalogCities[0];
           const fallbackRes = await api.get('/restaurants', {
-            params: { openOnly: 'true', sort: 'rating', limit: 6 },
+            params: { city: fallbackCity, openOnly: 'true', sort: 'rating', limit: 6 },
           });
           const fallbackList = fallbackRes.data?.restaurants || [];
           if (fallbackList.length > 0) {
             list = fallbackList;
             setCityFallbackNotice(
-              `No catalog kitchens in ${user.profile.city} — showing top verified kitchens across India`
+              `No catalog kitchens in ${user.profile.city} — showing ${fallbackCity} kitchens`
             );
           }
         }

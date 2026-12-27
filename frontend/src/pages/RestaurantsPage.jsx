@@ -4,12 +4,14 @@ import { Search, Star, Clock, MapPin, Store, Sparkles } from 'lucide-react';
 import { api } from '../lib/api';
 import { CUISINE_CATEGORIES, getRestaurantImage } from '../lib/foodMedia';
 import { formatEta, formatINR } from '../lib/format';
+import { useAuth } from '../context/AuthContext';
 import { AppShell } from '../components/layout/AppShell';
 import { TiltCard } from '../components/ui/TiltCard';
 import { Badge } from '../components/ui/Badge';
 import { EmptyState, Skeleton } from '../components/ui/States';
 
 export function RestaurantsPage() {
+  const { user } = useAuth();
   const [searchParams] = useSearchParams();
   const [restaurants, setRestaurants] = useState([]);
   const [cities, setCities] = useState([]);
@@ -44,15 +46,38 @@ export function RestaurantsPage() {
           limit: 30,
         };
         if (filters.q.trim()) params.q = filters.q.trim();
-        if (filters.city) params.city = filters.city;
         if (filters.cuisine.trim()) params.cuisine = filters.cuisine.trim();
         if (filters.veg) params.veg = 'true';
         if (filters.jain) params.jain = 'true';
         if (filters.openOnly) params.openOnly = 'true';
         if (filters.maxPrice) params.maxPrice = filters.maxPrice;
 
-        const { data } = await api.get('/restaurants', { params });
-        setRestaurants(data.restaurants || []);
+        if (filters.city) {
+          params.city = filters.city;
+          const { data } = await api.get('/restaurants', { params });
+          setRestaurants(data.restaurants || []);
+        } else {
+          const userCity = user?.profile?.city?.trim().toLowerCase() || '';
+          const userCityInCatalog = cities.some((c) => c.toLowerCase() === userCity);
+          if (cities.length > 0 && (!userCity || !userCityInCatalog)) {
+            const responses = await Promise.all(
+              cities.map((c) =>
+                api.get('/restaurants', { params: { ...params, city: c, limit: 6 } })
+              )
+            );
+            const merged = responses.flatMap((r) => r.data?.restaurants || []);
+            merged.sort((a, b) => {
+              if (filters.sort === 'eta') return (a.etaMinutes ?? 99) - (b.etaMinutes ?? 99);
+              if (filters.sort === 'price_asc') return (a.priceForTwo ?? 0) - (b.priceForTwo ?? 0);
+              if (filters.sort === 'price_desc') return (b.priceForTwo ?? 0) - (a.priceForTwo ?? 0);
+              return (b.rating ?? 0) - (a.rating ?? 0);
+            });
+            setRestaurants(merged.slice(0, 30));
+          } else {
+            const { data } = await api.get('/restaurants', { params });
+            setRestaurants(data.restaurants || []);
+          }
+        }
       } catch (err) {
         setError(err.message);
       } finally {
@@ -60,7 +85,7 @@ export function RestaurantsPage() {
       }
     }, 220);
     return () => clearTimeout(timer);
-  }, [filters]);
+  }, [filters, cities, user?.profile?.city]);
 
   return (
     <AppShell>
