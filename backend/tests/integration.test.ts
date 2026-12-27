@@ -6,6 +6,9 @@ import { createApp } from '../src/app.js';
 import { Restaurant } from '../src/models/Restaurant.js';
 import { Dish } from '../src/models/Dish.js';
 import { OrderConfirmation } from '../src/models/OrderConfirmation.js';
+import { User } from '../src/models/User.js';
+import { Cart } from '../src/models/Cart.js';
+import { Order } from '../src/models/Order.js';
 import { REQUIRED_MCP_TOOL_NAMES } from '../src/mcp/toolRegistry.js';
 
 /**
@@ -43,6 +46,9 @@ describe('Twiggy Genie Evaluation Contract, MCP & Confirmation Security', () => 
   });
 
   beforeEach(async () => {
+    await User.deleteMany({});
+    await Cart.deleteMany({});
+    await Order.deleteMany({});
     await Restaurant.deleteMany({});
     await Dish.deleteMany({});
     await OrderConfirmation.deleteMany({});
@@ -357,5 +363,127 @@ describe('Twiggy Genie Evaluation Contract, MCP & Confirmation Security', () => 
       await mcpCall(token, 'tools/call', { name: 'place_order', arguments: { confirmationId } })
     );
     expect(JSON.parse(expiredRes.result.content[0].text).error.code).toBe('CONFIRMATION_EXPIRED');
+  });
+
+  it('creates isolated demo sessions, enforces safety, supports demo cart/order workflow & exit without affecting normal users', async () => {
+    // 1. Two independent demo sessions receive distinct identities & JWTs
+    const demoARes = await request(app).post('/api/auth/demo').send({});
+    const demoBRes = await request(app).post('/api/auth/demo').send({});
+
+    expect(demoARes.status).toBe(201);
+    expect(demoBRes.status).toBe(201);
+    expect(demoARes.body.demo).toBe(true);
+    expect(demoARes.body.user.isDemoUser).toBe(true);
+    expect(demoARes.body.user.profile.city).toBe('Bengaluru');
+    expect(demoARes.body.user.profile.diet).toBe('veg');
+    expect(demoARes.body.user.profile.allergens).toContain('peanuts');
+    expect(demoARes.body.user.profile.defaultBudget).toBe(500);
+    expect(demoARes.body.user.id).not.toBe(demoBRes.body.user.id);
+    expect(demoARes.body.token).not.toBe(demoBRes.body.token);
+
+    const tokenA = demoARes.body.token as string;
+    const tokenB = demoBRes.body.token as string;
+
+    // 2. Demo A passes safety checks & enforces peanut/non-veg guardrails + REST & MCP commerce workflow
+    const unsafeAdd = await request(app)
+      .post('/api/cart/items')
+      .set('Authorization', `Bearer ${tokenA}`)
+      .send({ dishId: 'TEST-D003', quantity: 1 });
+    expect(unsafeAdd.status).toBe(422);
+    expect(unsafeAdd.body.error.code).toBe('ALLERGEN_VIOLATION');
+
+    const safeAdd = await request(app)
+      .post('/api/cart/items')
+      .set('Authorization', `Bearer ${tokenA}`)
+      .send({ dishId: 'TEST-D001', quantity: 1 });
+    expect(safeAdd.status).toBe(201);
+    expect(safeAdd.body.cart.itemCount).toBe(1);
+
+    // MCP endpoint also works natively with demo token
+    const mcpCart = parseMcpBody(await mcpCall(tokenA, 'tools/call', { name: 'view_cart', arguments: {} }));
+    expect(mcpCart.result.isError).toBeFalsy();
+    expect(JSON.parse(mcpCart.result.content[0].text).data.itemCount).toBe(1);
+
+    // Demo B remains 100% isolated (empty cart, cannot see Demo A's preview/order)
+    const cartB = await request(app).get('/api/cart').set('Authorization', `Bearer ${tokenB}`);
+    expect(cartB.status).toBe(200);
+    expect(cartB.body.cart.itemCount).toBe(0);
+
+    const prevA = await request(app)
+      .post('/api/orders/preview')
+      .set('Authorization', `Bearer ${tokenA}`)
+      .send({});
+    expect(prevA.status).toBe(200);
+    const confirmationIdA = prevA.body.confirmationId as string;
+    expect(confirmationIdA).toMatch(/^cfm_/);
+
+    // Demo B cannot consume Demo A's confirmation ID
+    const hijackConfirm = await request(app)
+      .post('/api/orders')
+      .set('Authorization', `Bearer ${tokenB}`)
+      .send({ confirmationId: confirmationIdA });
+    expect(hijackConfirm.status).toBe(404);
+
+    // Demo A places, tracks, and cancels its order
+    const placeA = await request(app)
+      .post('/api/orders')
+      .set('Authorization', `Bearer ${tokenA}`)
+      .send({ confirmationId: confirmationIdA });
+    expect(placeA.status).toBe(201);
+    const orderNumberA = placeA.body.order.orderNumber as string;
+
+    const ordersB = await request(app).get('/api/orders').set('Authorization', `Bearer ${tokenB}`);
+    expect(ordersB.status).toBe(200);
+    expect(ordersB.body.orders).toHaveLength(0);
+
+    const trackB = await request(app)
+      .get(`/api/orders/${encodeURIComponent(orderNumberA)}`)
+      .set('Authorization', `Bearer ${tokenB}`);
+    expect(trackB.status).toBe(404);
+
+    const cancelA = await request(app)
+      .post(`/api/orders/${encodeURIComponent(orderNumberA)}/cancel`)
+      .set('Authorization', `Bearer ${tokenA}`)
+      .send({});
+    expect(cancelA.status).toBe(200);
+    expect(cancelA.body.order.status).toBe('CANCELLED');
+
+    // 3. Expired demo session is rejected cleanly on REST & MCP
+    await User.updateOne(
+      { _id: demoBRes.body.user.id },
+      { $set: { demoExpiresAt: new Date(Date.now() - 1000) } }
+    );
+    const expiredMe = await request(app).get('/api/auth/me').set('Authorization', `Bearer ${tokenB}`);
+    expect(expiredMe.status).toBe(401);
+    const expiredMcp = await mcpCall(tokenB, 'tools/list');
+    expect(expiredMcp.status).toBe(401);
+
+    // 4. Ordinary registration/login remains unaffected & cannot be closed via DELETE /api/auth/demo
+    const reg = await request(app).post('/api/auth/register').send({
+      name: 'Regular User',
+      email: 'regular.user@example.com',
+      password: 'Password123!',
+      diet: 'veg',
+      city: 'Bengaluru',
+    });
+    expect(reg.status).toBe(201);
+    const regToken = reg.body.token as string;
+    expect(reg.body.user.isDemoUser).toBe(false);
+
+    const regularExitDenied = await request(app)
+      .delete('/api/auth/demo')
+      .set('Authorization', `Bearer ${regToken}`);
+    expect(regularExitDenied.status).toBe(403);
+
+    const stillActive = await request(app).get('/api/auth/me').set('Authorization', `Bearer ${regToken}`);
+    expect(stillActive.status).toBe(200);
+
+    // 5. Explicit demo exit revokes Demo A without harming Regular User
+    const demoExit = await request(app)
+      .delete('/api/auth/demo')
+      .set('Authorization', `Bearer ${tokenA}`);
+    expect(demoExit.status).toBe(200);
+    const demoAAfterExit = await request(app).get('/api/auth/me').set('Authorization', `Bearer ${tokenA}`);
+    expect(demoAAfterExit.status).toBe(401);
   });
 });

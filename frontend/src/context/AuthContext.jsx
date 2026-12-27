@@ -53,11 +53,36 @@ export function AuthProvider({ children }) {
     return data.user;
   }, []);
 
-  const logout = useCallback(() => {
+  const startDemo = useCallback(async () => {
+    if (user && !user.isDemoUser) {
+      return { blockedByRegularUser: true, user };
+    }
+    const { data } = await api.post('/auth/demo');
+    setStoredToken(data.token);
+    setToken(data.token);
+    setUser(data.user);
+    return { blockedByRegularUser: false, user: data.user };
+  }, [user]);
+
+  const exitDemo = useCallback(async () => {
+    if (!user?.isDemoUser) {
+      return false;
+    }
+    await api.delete('/auth/demo').catch(() => {});
     setStoredToken(null);
     setToken(null);
     setUser(null);
-  }, []);
+    return true;
+  }, [user]);
+
+  const logout = useCallback(() => {
+    if (user?.isDemoUser) {
+      void api.delete('/auth/demo').catch(() => {});
+    }
+    setStoredToken(null);
+    setToken(null);
+    setUser(null);
+  }, [user]);
 
   return (
     <AuthContext.Provider
@@ -66,8 +91,11 @@ export function AuthProvider({ children }) {
         token,
         loading,
         isAuthenticated: Boolean(user),
+        isDemoMode: Boolean(user?.isDemoUser),
         login,
         register,
+        startDemo,
+        exitDemo,
         updateProfile,
         logout,
         refreshUser: loadMe,

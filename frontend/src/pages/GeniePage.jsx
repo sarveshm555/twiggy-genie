@@ -25,11 +25,12 @@ import { Button } from '../components/ui/Button';
 import { Badge } from '../components/ui/Badge';
 import { formatDietLabel, formatINR, formatRelativeTime } from '../lib/format';
 
-const SUGGESTED_PROMPTS = [
-  'Find something spicy under ₹300, arriving within 30 minutes.',
-  'Show me Jain-friendly dinner options near me.',
-  'Make it two and show me the cart total.',
-  'Preview my order so I can confirm it.',
+const DEMO_SUGGESTED_PROMPTS = [
+  'Find me spicy vegetarian food under ₹300 in Bengaluru.',
+  'Show me Jain-friendly restaurants.',
+  'Find peanut-free vegetarian dishes.',
+  'Recommend dinner for two under ₹500.',
+  'Show me highly rated restaurants near Bengaluru.',
 ];
 
 function formatGenieError(rawMessage) {
@@ -86,11 +87,13 @@ function RichMessageText({ text }) {
 }
 
 export function GeniePage() {
-  const { user, isAuthenticated } = useAuth();
+  const { user, isAuthenticated, isDemoMode, startDemo } = useAuth();
   const { cart, setCart, addItem, fetchCart } = useCart();
   const { pushToast } = useToast();
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
+  const composerRef = useRef(null);
+  const [startingDemo, setStartingDemo] = useState(false);
 
   const [conversations, setConversations] = useState([]);
   const [activeConvId, setActiveConvId] = useState(null);
@@ -377,6 +380,28 @@ export function GeniePage() {
     </div>
   );
 
+  const populatePrompt = (prompt) => {
+    setInput(prompt);
+    requestAnimationFrame(() => composerRef.current?.focus());
+  };
+
+  const handleTryDemoFromGenie = async () => {
+    setStartingDemo(true);
+    try {
+      await startDemo();
+      pushToast({
+        title: 'DEMO MODE active',
+        description:
+          'Welcome to Twiggy Genie Demo! Explore AI-powered food ordering without creating an account.',
+        tone: 'success',
+      });
+    } catch (err) {
+      pushToast({ title: 'Could not launch demo', description: err.message, tone: 'error' });
+    } finally {
+      setStartingDemo(false);
+    }
+  };
+
   if (!isAuthenticated) {
     return (
       <AppShell>
@@ -386,14 +411,23 @@ export function GeniePage() {
               <GenieOrb size="lg" active />
             </div>
             <h1 className="mt-5 font-display text-3xl font-bold text-white">
-              Sign in to chat with Twiggy Genie
+              Try Twiggy Genie or sign in to order
             </h1>
             <p className="mt-2.5 text-sm text-muted">
-              Your dietary rules, allergen shield, conversation history, and user-isolated cart
-              require an authenticated session.
+              Launch an isolated Live Demo immediately with no registration required, or sign in to
+              save your personal dietary profile.
             </p>
             <div className="mt-6 flex flex-wrap justify-center gap-3">
-              <Link to="/auth" className="btn-primary px-6 py-3">
+              <Button
+                type="button"
+                onClick={handleTryDemoFromGenie}
+                loading={startingDemo}
+                className="px-6 py-3"
+              >
+                <Sparkles className="h-4 w-4" />
+                Try Live Demo
+              </Button>
+              <Link to="/auth" className="btn-secondary px-5 py-3">
                 Sign in / Create profile
               </Link>
               <Link to="/restaurants" className="btn-secondary px-5 py-3">
@@ -424,6 +458,7 @@ export function GeniePage() {
           </div>
 
           <div className="flex items-center gap-2">
+            {isDemoMode && <Badge tone="flame">DEMO MODE</Badge>}
             <Badge tone="safe">
               <ShieldCheck className="h-3 w-3" />
               {formatDietLabel(user?.profile?.diet)} · {formatINR(user?.profile?.defaultBudget || 500)}
@@ -499,15 +534,15 @@ export function GeniePage() {
                 What are you craving today?
               </h2>
               <p className="mt-1.5 max-w-md text-sm text-muted">
-                Speak naturally. Genie queries live Atlas kitchens via MCP, blocks allergens
-                fail-closed, and waits for your explicit confirmation before ordering.
+                Speak naturally. Click any example prompt below to populate the composer, then
+                press Send to run live MCP tools &amp; safety checks.
               </p>
               <div className="mt-6 grid w-full max-w-xl gap-2.5 sm:grid-cols-2">
-                {SUGGESTED_PROMPTS.map((prompt) => (
+                {DEMO_SUGGESTED_PROMPTS.map((prompt) => (
                   <button
                     key={prompt}
                     type="button"
-                    onClick={() => sendMessage(prompt)}
+                    onClick={() => populatePrompt(prompt)}
                     className="rounded-xl border border-white/10 bg-elevated/70 px-3.5 py-2.5 text-left text-xs font-medium text-white/90 transition hover:border-flame-500/45 hover:bg-flame-500/10"
                   >
                     “{prompt}”
@@ -582,6 +617,7 @@ export function GeniePage() {
         >
           <div className="flex items-end gap-2">
             <textarea
+              ref={composerRef}
               rows={1}
               value={input}
               onChange={(e) => setInput(e.target.value)}

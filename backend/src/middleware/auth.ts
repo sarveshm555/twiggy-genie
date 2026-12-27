@@ -33,6 +33,9 @@ export async function requireAuth(req: Request, _res: Response, next: NextFuncti
     if (!user) {
       throw new AppError(401, 'UNAUTHORIZED', 'Authenticated user no longer exists.');
     }
+    if (user.isDemoUser && user.demoExpiresAt && user.demoExpiresAt.getTime() <= Date.now()) {
+      throw new AppError(401, 'UNAUTHORIZED', 'Demo session has expired. Start a new live demo.');
+    }
     req.user = user;
     req.token = token;
     next();
@@ -47,7 +50,7 @@ export async function optionalAuth(req: Request, _res: Response, next: NextFunct
     if (token) {
       const payload = verifyAuthToken(token);
       const user = await User.findById(payload.sub);
-      if (user) {
+      if (user && !(user.isDemoUser && user.demoExpiresAt && user.demoExpiresAt.getTime() <= Date.now())) {
         req.user = user;
         req.token = token;
       }

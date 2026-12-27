@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ShieldCheck, ArrowRight, Check } from 'lucide-react';
+import { ShieldCheck, ArrowRight, Check, Play, Sparkles } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { Button } from '../components/ui/Button';
@@ -15,14 +15,42 @@ const DIET_CHOICES = [
 ];
 
 export function AuthPage() {
-  const { login, register } = useAuth();
+  const { login, register, startDemo } = useAuth();
   const { pushToast } = useToast();
   const navigate = useNavigate();
 
   const [mode, setMode] = useState('register');
   const [step, setStep] = useState(1);
   const [submitting, setSubmitting] = useState(false);
+  const [startingDemo, setStartingDemo] = useState(false);
   const [error, setError] = useState('');
+
+  const handleTryDemo = async () => {
+    setError('');
+    setStartingDemo(true);
+    try {
+      const res = await startDemo();
+      if (res.blockedByRegularUser) {
+        pushToast({
+          title: `Signed in as ${res.user.name}`,
+          description: 'Sign out first if you want to start an isolated Demo Mode session.',
+          tone: 'info',
+        });
+        return;
+      }
+      pushToast({
+        title: 'DEMO MODE active',
+        description:
+          'Welcome to Twiggy Genie Demo! Explore AI-powered food ordering without creating an account.',
+        tone: 'success',
+      });
+      navigate('/dashboard');
+    } catch (err) {
+      setError(err.message || 'Unable to start live demo session.');
+    } finally {
+      setStartingDemo(false);
+    }
+  };
 
   const [form, setForm] = useState({
     name: '',
@@ -98,6 +126,33 @@ export function AuthPage() {
         </div>
 
         <div className="lg:col-span-7">
+          <div className="glass-elevated mb-5 border-flame-500/35 p-5 shadow-glow">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <div className="inline-flex items-center gap-1.5 rounded-full border border-flame-500/40 bg-flame-500/15 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-flame-400">
+                  <Sparkles className="h-3 w-3" />
+                  Instant Evaluator Access
+                </div>
+                <p className="mt-1.5 text-sm font-semibold text-white">
+                  Explore Twiggy Genie instantly. No registration required.
+                </p>
+                <p className="text-xs text-muted">
+                  Isolated session · Bengaluru · Vegetarian · Peanut-free · ₹500 budget
+                </p>
+              </div>
+              <Button
+                type="button"
+                onClick={handleTryDemo}
+                loading={startingDemo}
+                className="shrink-0"
+              >
+                <Play className="h-3.5 w-3.5 fill-current" />
+                Try Live Demo
+                <ArrowRight className="h-4 w-4" />
+              </Button>
+            </div>
+          </div>
+
           <div className="glass-elevated p-6 sm:p-8">
             <div className="mb-6 flex rounded-xl border border-white/10 bg-canvas p-1">
               {[

@@ -16,7 +16,8 @@ import {
 import { AnimatePresence, motion } from 'framer-motion';
 import { useAuth } from '../../context/AuthContext';
 import { useCart } from '../../context/CartContext';
-import { formatDietLabel } from '../../lib/format';
+import { useToast } from '../../context/ToastContext';
+import { formatDietLabel, formatINR } from '../../lib/format';
 import { GenieOrb } from '../genie/GenieOrb';
 import { CartPanel } from './CartPanel';
 
@@ -30,8 +31,9 @@ const SIDEBAR_LINKS = [
 ];
 
 export function AppShell({ children, showRightCart = true, rightOverride = null }) {
-  const { user, isAuthenticated, logout } = useAuth();
+  const { user, isAuthenticated, isDemoMode, exitDemo, logout } = useAuth();
   const { cart } = useCart();
+  const { pushToast } = useToast();
   const navigate = useNavigate();
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [mobileCartOpen, setMobileCartOpen] = useState(false);
@@ -39,6 +41,13 @@ export function AppShell({ children, showRightCart = true, rightOverride = null 
   const handleLogout = () => {
     logout();
     setMobileNavOpen(false);
+    navigate('/');
+  };
+
+  const handleExitDemo = async () => {
+    await exitDemo();
+    setMobileNavOpen(false);
+    pushToast({ title: 'Exited Demo Mode', description: 'Demo session cleared cleanly.', tone: 'info' });
     navigate('/');
   };
 
@@ -103,6 +112,11 @@ export function AppShell({ children, showRightCart = true, rightOverride = null 
       <div className="space-y-3">
         {isAuthenticated ? (
           <>
+            {isDemoMode && (
+              <div className="rounded-xl border border-flame-500/40 bg-flame-500/15 px-3 py-2 text-center font-mono text-[10px] font-bold uppercase tracking-wider text-flame-400">
+                DEMO MODE
+              </div>
+            )}
             <div className="rounded-2xl border border-mint-500/20 bg-mint-500/[0.07] p-3 text-xs">
               <div className="flex items-center gap-1.5 font-semibold text-mint-400">
                 <ShieldCheck className="h-3.5 w-3.5" />
@@ -118,14 +132,25 @@ export function AppShell({ children, showRightCart = true, rightOverride = null 
               )}
             </div>
 
-            <button
-              type="button"
-              onClick={handleLogout}
-              className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-medium text-muted transition hover:bg-danger-500/15 hover:text-danger-400"
-            >
-              <LogOut className="h-4 w-4" />
-              Sign out ({user?.name?.split(' ')[0]})
-            </button>
+            {isDemoMode ? (
+              <button
+                type="button"
+                onClick={handleExitDemo}
+                className="flex w-full items-center gap-2.5 rounded-xl border border-danger-500/25 bg-danger-500/10 px-3 py-2 text-xs font-semibold text-danger-400 transition hover:bg-danger-500/20"
+              >
+                <LogOut className="h-4 w-4" />
+                Exit Demo
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-medium text-muted transition hover:bg-danger-500/15 hover:text-danger-400"
+              >
+                <LogOut className="h-4 w-4" />
+                Sign out ({user?.name?.split(' ')[0]})
+              </button>
+            )}
           </>
         ) : (
           <Link to="/auth" className="btn-primary w-full text-xs">
@@ -177,7 +202,33 @@ export function AppShell({ children, showRightCart = true, rightOverride = null 
         </aside>
 
         {/* Center Main Stage */}
-        <main className="min-w-0 flex-1 px-4 py-6 sm:px-6 lg:px-8">{children}</main>
+        <main className="min-w-0 flex-1 px-4 py-6 sm:px-6 lg:px-8">
+          {isDemoMode && (
+            <div className="mb-5 flex flex-wrap items-center justify-between gap-2.5 rounded-2xl border border-flame-500/35 bg-gradient-to-r from-flame-500/15 via-amber-500/10 to-surface px-4 py-2.5 text-xs backdrop-blur-md">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="rounded-full bg-flame-500 px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-white">
+                  DEMO MODE
+                </span>
+                <span className="font-mono font-semibold tracking-wide text-amber-400">
+                  LIVE DEMO · NO SIGN-IN REQUIRED
+                </span>
+                <span className="hidden text-muted sm:inline">
+                  · {user?.profile?.city || 'Bengaluru'} · {formatDietLabel(user?.profile?.diet)} ·{' '}
+                  {formatINR(user?.profile?.defaultBudget || 500)}
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={handleExitDemo}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-canvas/70 px-2.5 py-1 text-[11px] font-semibold text-white transition hover:border-danger-500/40 hover:bg-danger-500/15 hover:text-danger-400"
+              >
+                <LogOut className="h-3 w-3" />
+                Exit Demo
+              </button>
+            </div>
+          )}
+          {children}
+        </main>
 
         {/* Right Panel (Desktop) */}
         {(showRightCart || rightOverride) && (

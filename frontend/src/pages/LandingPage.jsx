@@ -14,8 +14,11 @@ import {
   Star,
   MapPin,
   LayoutDashboard,
+  Play,
 } from 'lucide-react';
 import { api } from '../lib/api';
+import { useAuth } from '../context/AuthContext';
+import { useToast } from '../context/ToastContext';
 import { getRestaurantImage } from '../lib/foodMedia';
 import { formatEta, formatINR } from '../lib/format';
 import { ExecutionTimeline } from '../components/genie/ExecutionTimeline';
@@ -108,6 +111,9 @@ const MCP_TOOLS = [
 
 export function LandingPage() {
   const navigate = useNavigate();
+  const { startDemo } = useAuth();
+  const { pushToast } = useToast();
+  const [startingDemo, setStartingDemo] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [featured, setFeatured] = useState([]);
   const [loadingFeatured, setLoadingFeatured] = useState(true);
@@ -130,6 +136,37 @@ export function LandingPage() {
     e.preventDefault();
     const q = searchQuery.trim();
     navigate(q ? `/restaurants?q=${encodeURIComponent(q)}` : '/restaurants');
+  };
+
+  const handleTryDemo = async () => {
+    if (startingDemo) return;
+    setStartingDemo(true);
+    try {
+      const res = await startDemo();
+      if (res.blockedByRegularUser) {
+        pushToast({
+          title: `Already signed in as ${res.user.name}`,
+          description: 'Sign out first if you want to launch an isolated Demo Mode session.',
+          tone: 'info',
+        });
+        return;
+      }
+      pushToast({
+        title: 'DEMO MODE active',
+        description:
+          'Welcome to Twiggy Genie Demo! Explore AI-powered food ordering without creating an account.',
+        tone: 'success',
+      });
+      navigate('/dashboard');
+    } catch (err) {
+      pushToast({
+        title: 'Could not launch live demo',
+        description: err.message,
+        tone: 'error',
+      });
+    } finally {
+      setStartingDemo(false);
+    }
   };
 
   return (
@@ -195,16 +232,30 @@ export function LandingPage() {
               </div>
             </form>
 
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link to="/genie" className="btn-primary px-6 py-3 text-sm sm:text-base">
-                <Sparkles className="h-4 w-4" />
-                Launch Genie AI
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-              <Link to="/dashboard" className="btn-secondary px-5 py-3 text-sm sm:text-base">
-                <LayoutDashboard className="h-4 w-4 text-amber-400" />
-                Open Food Dashboard
-              </Link>
+            <div className="mt-8 space-y-2.5">
+              <div className="flex flex-wrap gap-3">
+                <button
+                  type="button"
+                  onClick={handleTryDemo}
+                  disabled={startingDemo}
+                  className="btn-primary px-6 py-3 text-sm sm:text-base"
+                >
+                  <Play className="h-4 w-4 fill-current" />
+                  {startingDemo ? 'Starting Demo…' : 'Try Live Demo'}
+                  <ArrowRight className="h-4 w-4" />
+                </button>
+                <Link to="/genie" className="btn-secondary px-5 py-3 text-sm sm:text-base">
+                  <Sparkles className="h-4 w-4 text-flame-400" />
+                  Launch Genie AI
+                </Link>
+                <Link to="/dashboard" className="btn-secondary px-5 py-3 text-sm sm:text-base">
+                  <LayoutDashboard className="h-4 w-4 text-amber-400" />
+                  Food Dashboard
+                </Link>
+              </div>
+              <p className="text-xs text-muted">
+                Explore Twiggy Genie instantly. No registration required.
+              </p>
             </div>
 
             <div className="mt-8 grid max-w-lg grid-cols-3 gap-4 border-t border-white/10 pt-6">

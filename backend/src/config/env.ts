@@ -11,6 +11,8 @@ const EnvSchema = z.object({
   JWT_SECRET: z.string().min(16).default('dev-only-change-this-secret-before-production-32'),
   JWT_EXPIRES_IN: z.string().default('7d'),
   EVAL_TOKEN_EXPIRES_IN: z.string().default('2h'),
+  DEMO_TOKEN_EXPIRES_IN: z.string().default('2h'),
+  DEMO_SESSION_TTL_SECONDS: z.coerce.number().int().positive().default(7200),
   GEMINI_API_KEY: z.string().default(''),
   GEMINI_MODEL: z.string().default('gemini-3.5-flash-lite'),
   CURRENCY: z.literal('INR').default('INR'),

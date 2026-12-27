@@ -9,17 +9,48 @@ import {
   LogOut,
   Menu,
   X,
+  Play,
 } from 'lucide-react';
 import { useState } from 'react';
 import { useAuth } from '../../context/AuthContext';
 import { useCart } from '../../context/CartContext';
+import { useToast } from '../../context/ToastContext';
 import { GenieOrb } from '../genie/GenieOrb';
 
 export function Navbar() {
-  const { user, isAuthenticated, logout } = useAuth();
+  const { user, isAuthenticated, isDemoMode, startDemo, exitDemo, logout } = useAuth();
   const { cart } = useCart();
+  const { pushToast } = useToast();
   const navigate = useNavigate();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [startingDemo, setStartingDemo] = useState(false);
+
+  const handleTryDemo = async () => {
+    setStartingDemo(true);
+    try {
+      const res = await startDemo();
+      setMobileOpen(false);
+      if (res.blockedByRegularUser) return;
+      pushToast({
+        title: 'DEMO MODE active',
+        description:
+          'Welcome to Twiggy Genie Demo! Explore AI-powered food ordering without creating an account.',
+        tone: 'success',
+      });
+      navigate('/dashboard');
+    } catch (err) {
+      pushToast({ title: 'Could not launch demo', description: err.message, tone: 'error' });
+    } finally {
+      setStartingDemo(false);
+    }
+  };
+
+  const handleExitDemo = async () => {
+    await exitDemo();
+    setMobileOpen(false);
+    pushToast({ title: 'Exited Demo Mode', tone: 'info' });
+    navigate('/');
+  };
 
   const navItems = [
     { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
@@ -84,6 +115,11 @@ export function Navbar() {
 
           {isAuthenticated ? (
             <div className="flex items-center gap-1.5">
+              {isDemoMode && (
+                <span className="hidden items-center gap-1.5 rounded-full border border-flame-500/40 bg-flame-500/15 px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-flame-400 lg:inline-flex">
+                  DEMO MODE
+                </span>
+              )}
               <Link
                 to="/profile"
                 className="inline-flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-muted transition hover:bg-white/[0.06] hover:text-white"
@@ -94,17 +130,35 @@ export function Navbar() {
                 <span className="max-w-[110px] truncate text-white">{user?.name?.split(' ')[0]}</span>
               </Link>
               <button
-                onClick={handleLogout}
-                className="rounded-xl p-2 text-muted transition hover:bg-danger-500/15 hover:text-danger-400"
-                title="Sign out"
+                onClick={isDemoMode ? handleExitDemo : handleLogout}
+                className="rounded-xl px-2.5 py-2 text-xs font-medium text-muted transition hover:bg-danger-500/15 hover:text-danger-400"
+                title={isDemoMode ? 'Exit Demo' : 'Sign out'}
               >
-                <LogOut className="h-4 w-4" />
+                {isDemoMode ? (
+                  <span>Exit Demo</span>
+                ) : (
+                  <LogOut className="h-4 w-4" />
+                )}
               </button>
             </div>
           ) : (
-            <Link to="/auth" className="btn-primary px-4 py-2 text-sm">
-              Sign in
-            </Link>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={handleTryDemo}
+                disabled={startingDemo}
+                className="btn-primary px-3.5 py-2 text-xs lg:text-sm"
+              >
+                <Play className="h-3.5 w-3.5 fill-current" />
+                {startingDemo ? 'Starting…' : 'Try Live Demo'}
+              </button>
+              <Link
+                to="/auth"
+                className="rounded-xl border border-white/15 bg-surface px-3.5 py-2 text-xs font-semibold text-white transition hover:border-white/30 hover:bg-elevated lg:text-sm"
+              >
+                Sign in
+              </Link>
+            </div>
           )}
         </div>
 
@@ -157,21 +211,32 @@ export function Navbar() {
                   Profile
                 </Link>
                 <button
-                  onClick={handleLogout}
+                  onClick={isDemoMode ? handleExitDemo : handleLogout}
                   className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-sm font-medium text-danger-400 hover:bg-danger-500/15"
                 >
                   <LogOut className="h-4 w-4" />
-                  Sign out
+                  {isDemoMode ? 'Exit Demo Mode' : 'Sign out'}
                 </button>
               </>
             ) : (
-              <Link
-                to="/auth"
-                onClick={() => setMobileOpen(false)}
-                className="btn-primary mt-2 w-full"
-              >
-                Sign in / Create account
-              </Link>
+              <div className="mt-2 flex flex-col gap-2">
+                <button
+                  type="button"
+                  onClick={handleTryDemo}
+                  disabled={startingDemo}
+                  className="btn-primary w-full"
+                >
+                  <Play className="h-4 w-4 fill-current" />
+                  {startingDemo ? 'Starting Demo…' : 'Try Live Demo'}
+                </button>
+                <Link
+                  to="/auth"
+                  onClick={() => setMobileOpen(false)}
+                  className="btn-secondary w-full"
+                >
+                  Sign in / Create account
+                </Link>
+              </div>
             )}
           </div>
         </div>

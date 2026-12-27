@@ -22,6 +22,8 @@ export interface IUser extends Document {
   email?: string;
   passwordHash?: string;
   isEvalUser: boolean;
+  isDemoUser: boolean;
+  demoExpiresAt: Date | null;
   profile: UserProfile;
   createdAt: Date;
   updatedAt: Date;
@@ -41,6 +43,8 @@ const UserSchema = new Schema<IUser>(
     email: { type: String, trim: true, lowercase: true, sparse: true, unique: true },
     passwordHash: { type: String, select: false },
     isEvalUser: { type: Boolean, default: false, index: true },
+    isDemoUser: { type: Boolean, default: false, index: true },
+    demoExpiresAt: { type: Date, default: null },
     profile: {
       diet: {
         type: String,
@@ -57,5 +61,8 @@ const UserSchema = new Schema<IUser>(
   },
   { timestamps: true }
 );
+
+// MongoDB TTL cleanup removes only ephemeral demo users whose demoExpiresAt has passed
+UserSchema.index({ demoExpiresAt: 1 }, { expireAfterSeconds: 0 });
 
 export const User = mongoose.model<IUser>('User', UserSchema);
