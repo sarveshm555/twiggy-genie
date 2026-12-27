@@ -23,6 +23,8 @@ backend/eval-results/*
 !backend/eval-results/latest-report.json
 !backend/eval-results/baseline-39-of-40-report.md
 !backend/eval-results/baseline-39-of-40-report.json
+!backend/eval-results/cumulative-coverage-report.md
+!backend/eval-results/cumulative-coverage-report.json
 coverage/
 
 # OS / Editor

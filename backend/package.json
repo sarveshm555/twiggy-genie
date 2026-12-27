@@ -12,7 +12,8 @@
     "test:watch": "vitest",
     "dataset:inspect": "tsx src/scripts/importDataset.ts --inspect",
     "dataset:import": "tsx src/scripts/importDataset.ts",
-    "eval": "tsx src/scripts/eval.ts"
+    "eval": "tsx src/scripts/eval.ts",
+    "eval:cumulative": "tsx src/scripts/generateCumulativeReport.ts"
   },
   "dependencies": {
     "@google/genai": "^1.0.0",

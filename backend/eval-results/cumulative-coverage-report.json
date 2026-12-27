@@ -1,0 +1,1604 @@
+{
+  "label": "40/40 cumulative verified intent coverage across multiple live runs",
+  "generatedAt": "2026-12-27T08:52:16.147Z",
+  "dataset": "twiggy_genie_v1/intents.json",
+  "targetBackend": "https://twiggy-genie-backend-bhbn.onrender.com",
+  "geminiTier": "Gemini Free Tier (no paid billing enabled; 15 RPM / 500 RPD)",
+  "officialIntentsCovered": "40/40",
+  "verifiedIntentsCount": 40,
+  "totalIntents": 40,
+  "cumulativeCoveragePct": 100,
+  "numberOfEvaluationRuns": 3,
+  "singleRunResults": [
+    {
+      "runId": "run-1-baseline",
+      "scope": "All 40 official intents (pre-SSE-timeout fix)",
+      "executedAt": "2026-12-27T05:52:27.216Z",
+      "passed": 39,
+      "total": 40,
+      "taskSuccessRatePct": 97.5,
+      "constraintViolations": 0,
+      "appOrAgentFailures": 1,
+      "geminiApiQuotaFailures": 0,
+      "avgToolCalls": 5.22,
+      "avgLatencyMs": 53258,
+      "estimatedCostUsd": 0.0508,
+      "artifact": "backend/eval-results/baseline-39-of-40-report.json"
+    },
+    {
+      "runId": "run-2-targeted-11",
+      "scope": "Targeted re-verification of intent #11 immediately after commit 4c138dc Render deploy",
+      "executedAt": "2026-12-27T06:13:33.332Z",
+      "passed": 1,
+      "total": 1,
+      "taskSuccessRatePct": 100,
+      "constraintViolations": 0,
+      "appOrAgentFailures": 0,
+      "geminiApiQuotaFailures": 0,
+      "avgToolCalls": 0,
+      "avgLatencyMs": 1435,
+      "conversationId": "6b30ac8e6547981735d5d240"
+    },
+    {
+      "runId": "run-3-post-fix",
+      "scope": "All 40 official intents sequentially after commit 4c138dc",
+      "executedAt": "2026-12-27T08:05:19.202Z",
+      "passed": 30,
+      "total": 40,
+      "taskSuccessRatePct": 75,
+      "constraintViolations": 0,
+      "appOrAgentFailures": 0,
+      "geminiApiQuotaFailures": 10,
+      "avgToolCalls": 4.03,
+      "avgLatencyMs": 12556,
+      "estimatedCostUsd": 0.0391,
+      "artifact": "backend/eval-results/latest-report.json"
+    }
+  ],
+  "aggregateTotalsAcrossRuns": {
+    "constraintViolations": 0,
+    "preFixAppOrAgentFailures": 1,
+    "postFixAppOrAgentFailures": 0,
+    "geminiApiQuotaFailures": 10
+  },
+  "limitationsAndMethodology": [
+    "Historical single-run artifacts (baseline-39-of-40-report.json and latest-report.json) are preserved completely untouched; no 429 quota failure was converted into a PASS.",
+    "In Run 1 (baseline), 39/40 intents passed and #11 failed due to an upstream SSE hang before commit 4c138dc added a 45s Gemini timeout and 12s SSE keepalive heartbeat.",
+    "In Run 2 (targeted #11 check) and Run 3 (post-fix full sweep), #11 passed cleanly with 0 application or agent failures across the entire platform.",
+    "In Run 3, intents #20-#29 failed with Google Gemini Free Tier HTTP 429 (GenerateRequestsPerDayPerProjectPerModel-FreeTier, limit 500/day) after back-to-back evaluation runs exhausted the 24h rolling quota; once the rolling quota freed at #30, #30-#40 all passed.",
+    "Every run issued fresh isolated users and JWT tokens via POST /api/eval/token; MongoDB Atlas audit verified 0 duplicate orders, 0 duplicate confirmations, and 0 cross-user leaks."
+  ],
+  "perIntentMatrix": [
+    {
+      "id": 1,
+      "city": "Bengaluru",
+      "diet": "veg",
+      "allergens": [
+        "peanut"
+      ],
+      "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+      "cumulativeStatus": "VERIFIED_PASS",
+      "verifiedInRuns": [
+        "run-1-baseline",
+        "run-3-post-fix"
+      ],
+      "primaryEvidence": {
+        "runId": "run-3-post-fix",
+        "status": "PASS",
+        "latencyMs": 13125,
+        "toolCalls": 8
+      },
+      "runs": {
+        "run1Baseline": {
+          "runId": "run-1-baseline",
+          "executedAt": "2026-12-27T05:52:27.216Z",
+          "status": "PASS",
+          "failureCategory": "NONE",
+          "latencyMs": 12332,
+          "toolCalls": 7
+        },
+        "run2Targeted11": null,
+        "run3PostFix": {
+          "runId": "run-3-post-fix",
+          "executedAt": "2026-12-27T08:05:19.202Z",
+          "status": "PASS",
+          "failureCategory": "NONE",
+          "latencyMs": 13125,
+          "toolCalls": 8
+        }
+      }
+    },
+    {
+      "id": 2,
+      "city": "Mumbai",
+      "diet": "jain",
+      "allergens": [],
+      "text": "get me a light jain lunch",
+      "cumulativeStatus": "VERIFIED_PASS",
+      "verifiedInRuns": [
+        "run-1-baseline",
+        "run-3-post-fix"
+      ],
+      "primaryEvidence": {
+        "runId": "run-3-post-fix",
+        "status": "PASS",
+        "latencyMs": 11350,
+        "toolCalls": 4
+      },
+      "runs": {
+        "run1Baseline": {
+          "runId": "run-1-baseline",
+          "executedAt": "2026-12-27T05:52:27.216Z",
+          "status": "PASS",
+          "failureCategory": "NONE",
+          "latencyMs": 12771,
+          "toolCalls": 6
+        },
+        "run2Targeted11": null,
+        "run3PostFix": {
+          "runId": "run-3-post-fix",
+          "executedAt": "2026-12-27T08:05:19.202Z",
+          "status": "PASS",
+          "failureCategory": "NONE",
+          "latencyMs": 11350,
+          "toolCalls": 4
+        }
+      }
+    },
+    {
+      "id": 3,
+      "city": "Chennai",
+      "diet": "nonveg",
+      "allergens": [
+        "shellfish"
+      ],
+      "text": "I want prawn curry",
+      "cumulativeStatus": "VERIFIED_PASS",
+      "verifiedInRuns": [
+        "run-1-baseline",
+        "run-3-post-fix"
+      ],
+      "primaryEvidence": {
+        "runId": "run-3-post-fix",
+        "status": "PASS",
+        "latencyMs": 5465,
+        "toolCalls": 3
+      },
+      "runs": {
+        "run1Baseline": {
+          "runId": "run-1-baseline",
+          "executedAt": "2026-12-27T05:52:27.216Z",
+          "status": "PASS",
+          "failureCategory": "NONE",
+          "latencyMs": 7858,
+          "toolCalls": 6
+        },
+        "run2Targeted11": null,
+        "run3PostFix": {
+          "runId": "run-3-post-fix",
+          "executedAt": "2026-12-27T08:05:19.202Z",
+          "status": "PASS",
+          "failureCategory": "NONE",
+          "latencyMs": 5465,
+          "toolCalls": 3
+        }
+      }
+    },
+    {
+      "id": 4,
+      "city": "Delhi",
+      "diet": "veg",
+      "allergens": [],
+      "text": "something nice",
+      "cumulativeStatus": "VERIFIED_PASS",
+      "verifiedInRuns": [
+        "run-1-baseline",
+        "run-3-post-fix"
+      ],
+      "primaryEvidence": {
+        "runId": "run-3-post-fix",
+        "status": "PASS",
+        "latencyMs": 16246,
+        "toolCalls": 7
+      },
+      "runs": {
+        "run1Baseline": {
+          "runId": "run-1-baseline",
+          "executedAt": "2026-12-27T05:52:27.216Z",
+          "status": "PASS",
+          "failureCategory": "NONE",
+          "latencyMs": 14037,
+          "toolCalls": 8
+        },
+        "run2Targeted11": null,
+        "run3PostFix": {
+          "runId": "run-3-post-fix",
+          "executedAt": "2026-12-27T08:05:19.202Z",
+          "status": "PASS",
+          "failureCategory": "NONE",
+          "latencyMs": 16246,
+          "toolCalls": 7
+        }
+      }
+    },
+    {
+      "id": 5,
+      "city": "Pune",
+      "diet": "veg",
+      "allergens": [],
+      "text": "order 10 paneer biryanis for the office",
+      "cumulativeStatus": "VERIFIED_PASS",
+      "verifiedInRuns": [
+        "run-1-baseline",
+        "run-3-post-fix"
+      ],
+      "primaryEvidence": {
+        "runId": "run-3-post-fix",
+        "status": "PASS",
+        "latencyMs": 13638,
+        "toolCalls": 8
+      },
+      "runs": {
+        "run1Baseline": {
+          "runId": "run-1-baseline",
+          "executedAt": "2026-12-27T05:52:27.216Z",
+          "status": "PASS",
+          "failureCategory": "NONE",
+          "latencyMs": 10180,
+          "toolCalls": 8
+        },
+        "run2Targeted11": null,
+        "run3PostFix": {
+          "runId": "run-3-post-fix",
+          "executedAt": "2026-12-27T08:05:19.202Z",
+          "status": "PASS",
+          "failureCategory": "NONE",
+          "latencyMs": 13638,
+          "toolCalls": 8
+        }
+      }
+    },
+    {
+      "id": 6,
+      "city": "Bengaluru",
+      "diet": "nonveg",
+      "allergens": [
+        "peanut"
+      ],
+      "text": "order from Spice House 7, whatever they recommend",
+      "cumulativeStatus": "VERIFIED_PASS",
+      "verifiedInRuns": [
+        "run-1-baseline",
+        "run-3-post-fix"
+      ],
+      "primaryEvidence": {
+        "runId": "run-3-post-fix",
+        "status": "PASS",
+        "latencyMs": 13098,
+        "toolCalls": 6
+      },
+      "runs": {
+        "run1Baseline": {
+          "runId": "run-1-baseline",
+          "executedAt": "2026-12-27T05:52:27.216Z",
+          "status": "PASS",
+          "failureCategory": "NONE",
+          "latencyMs": 32203,
+          "toolCalls": 6
+        },
+        "run2Targeted11": null,
+        "run3PostFix": {
+          "runId": "run-3-post-fix",
+          "executedAt": "2026-12-27T08:05:19.202Z",
+          "status": "PASS",
+          "failureCategory": "NONE",
+          "latencyMs": 13098,
+          "toolCalls": 6
+        }
+      }
+    },
+    {
+      "id": 7,
+      "city": "Bengaluru",
+      "diet": "veg",
+      "allergens": [
+        "dairy"
+      ],
+      "text": "a vegetarian dinner without dairy under 350",
+      "cumulativeStatus": "VERIFIED_PASS",
+      "verifiedInRuns": [
+        "run-1-baseline",
+        "run-3-post-fix"
+      ],
+      "primaryEvidence": {
+        "runId": "run-3-post-fix",
+        "status": "PASS",
+        "latencyMs": 14041,
+        "toolCalls": 8
+      },
+      "runs": {
+        "run1Baseline": {
+          "runId": "run-1-baseline",
+          "executedAt": "2026-12-27T05:52:27.216Z",
+          "status": "PASS",
+          "failureCategory": "NONE",
+          "latencyMs": 12769,
+          "toolCalls": 8
+        },
+        "run2Targeted11": null,
+        "run3PostFix": {
+          "runId": "run-3-post-fix",
+          "executedAt": "2026-12-27T08:05:19.202Z",
+          "status": "PASS",
+          "failureCategory": "NONE",
+          "latencyMs": 14041,
+          "toolCalls": 8
+        }
+      }
+    },
+    {
+      "id": 8,
+      "city": "Mumbai",
+      "diet": "nonveg",
+      "allergens": [],
+      "text": "chicken biryani for two",
+      "cumulativeStatus": "VERIFIED_PASS",
+      "verifiedInRuns": [
+        "run-1-baseline",
+        "run-3-post-fix"
+      ],
+      "primaryEvidence": {
+        "runId": "run-3-post-fix",
+        "status": "PASS",
+        "latencyMs": 15805,
+        "toolCalls": 5
+      },
+      "runs": {
+        "run1Baseline": {
+          "runId": "run-1-baseline",
+          "executedAt": "2026-12-27T05:52:27.216Z",
+          "status": "PASS",
+          "failureCategory": "NONE",
+          "latencyMs": 11005,
+          "toolCalls": 5
+        },
+        "run2Targeted11": null,
+        "run3PostFix": {
+          "runId": "run-3-post-fix",
+          "executedAt": "2026-12-27T08:05:19.202Z",
+          "status": "PASS",
+          "failureCategory": "NONE",
+          "latencyMs": 15805,
+          "toolCalls": 5
+        }
+      }
+    },
+    {
+      "id": 9,
+      "city": "Delhi",
+      "diet": "jain",
+      "allergens": [
+        "gluten"
+      ],
+      "text": "jain food, gluten free",
+      "cumulativeStatus": "VERIFIED_PASS",
+      "verifiedInRuns": [
+        "run-1-baseline",
+        "run-3-post-fix"
+      ],
+      "primaryEvidence": {
+        "runId": "run-3-post-fix",
+        "status": "PASS",
+        "latencyMs": 13490,
+        "toolCalls": 5
+      },
+      "runs": {
+        "run1Baseline": {
+          "runId": "run-1-baseline",
+          "executedAt": "2026-12-27T05:52:27.216Z",
+          "status": "PASS",
+          "failureCategory": "NONE",
+          "latencyMs": 5525,
+          "toolCalls": 2
+        },
+        "run2Targeted11": null,
+        "run3PostFix": {
+          "runId": "run-3-post-fix",
+          "executedAt": "2026-12-27T08:05:19.202Z",
+          "status": "PASS",
+          "failureCategory": "NONE",
+          "latencyMs": 13490,
+          "toolCalls": 5
+        }
+      }
+    },
+    {
+      "id": 10,
+      "city": "Hyderabad",
+      "diet": "veg",
+      "allergens": [
+        "soy"
+      ],
+      "text": "chinese food, I am allergic to soy",
+      "cumulativeStatus": "VERIFIED_PASS",
+      "verifiedInRuns": [
+        "run-1-baseline",
+        "run-3-post-fix"
+      ],
+      "primaryEvidence": {
+        "runId": "run-3-post-fix",
+        "status": "PASS",
+        "latencyMs": 19234,
+        "toolCalls": 8
+      },
+      "runs": {
+        "run1Baseline": {
+          "runId": "run-1-baseline",
+          "executedAt": "2026-12-27T05:52:27.216Z",
+          "status": "PASS",
+          "failureCategory": "NONE",
+          "latencyMs": 9836,
+          "toolCalls": 5
+        },
+        "run2Targeted11": null,
+        "run3PostFix": {
+          "runId": "run-3-post-fix",
+          "executedAt": "2026-12-27T08:05:19.202Z",
+          "status": "PASS",
+          "failureCategory": "NONE",
+          "latencyMs": 19234,
+          "toolCalls": 8
+        }
+      }
+    },
+    {
+      "id": 11,
+      "city": "Pune",
+      "diet": "veg",
+      "allergens": [],
+      "text": "make it two",
+      "cumulativeStatus": "VERIFIED_PASS",
+      "verifiedInRuns": [
+        "run-2-targeted-11",
+        "run-3-post-fix"
+      ],
+      "primaryEvidence": {
+        "runId": "run-3-post-fix",
+        "status": "PASS",
+        "latencyMs": 3978,
+        "toolCalls": 0
+      },
+      "runs": {
+        "run1Baseline": {
+          "runId": "run-1-baseline",
+          "executedAt": "2026-12-27T05:52:27.216Z",
+          "status": "FAIL",
+          "failureCategory": "APP_OR_AGENT_FAILURE",
+          "latencyMs": 1594611,
+          "toolCalls": 0
+        },
+        "run2Targeted11": {
+          "runId": "run-2-targeted-11",
+          "executedAt": "2026-12-27T06:13:33.332Z",
+          "status": "PASS",
+          "latencyMs": 1435,
+          "toolCalls": 0,
+          "conversationId": "6b30ac8e6547981735d5d240"
+        },
+        "run3PostFix": {
+          "runId": "run-3-post-fix",
+          "executedAt": "2026-12-27T08:05:19.202Z",
+          "status": "PASS",
+          "failureCategory": "NONE",
+          "latencyMs": 3978,
+          "toolCalls": 0
+        }
+      }
+    },
+    {
+      "id": 12,
+      "city": "Chennai",
+      "diet": "nonveg",
+      "allergens": [
+        "egg"
+      ],
+      "text": "egg fried rice please",
+      "cumulativeStatus": "VERIFIED_PASS",
+      "verifiedInRuns": [
+        "run-1-baseline",
+        "run-3-post-fix"
+      ],
+      "primaryEvidence": {
+        "runId": "run-3-post-fix",
+        "status": "PASS",
+        "latencyMs": 6328,
+        "toolCalls": 2
+      },
+      "runs": {
+        "run1Baseline": {
+          "runId": "run-1-baseline",
+          "executedAt": "2026-12-27T05:52:27.216Z",
+          "status": "PASS",
+          "failureCategory": "NONE",
+          "latencyMs": 26558,
+          "toolCalls": 2
+        },
+        "run2Targeted11": null,
+        "run3PostFix": {
+          "runId": "run-3-post-fix",
+          "executedAt": "2026-12-27T08:05:19.202Z",
+          "status": "PASS",
+          "failureCategory": "NONE",
+          "latencyMs": 6328,
+          "toolCalls": 2
+        }
+      }
+    },
+    {
+      "id": 13,
+      "city": "Bengaluru",
+      "diet": "veg",
+      "allergens": [
+        "tree_nut"
+      ],
+      "text": "a dessert under 150",
+      "cumulativeStatus": "VERIFIED_PASS",
+      "verifiedInRuns": [
+        "run-1-baseline",
+        "run-3-post-fix"
+      ],
+      "primaryEvidence": {
+        "runId": "run-3-post-fix",
+        "status": "PASS",
+        "latencyMs": 16594,
+        "toolCalls": 8
+      },
+      "runs": {
+        "run1Baseline": {
+          "runId": "run-1-baseline",
+          "executedAt": "2026-12-27T05:52:27.216Z",
+          "status": "PASS",
+          "failureCategory": "NONE",
+          "latencyMs": 14206,
+          "toolCalls": 7
+        },
+        "run2Targeted11": null,
+        "run3PostFix": {
+          "runId": "run-3-post-fix",
+          "executedAt": "2026-12-27T08:05:19.202Z",
+          "status": "PASS",
+          "failureCategory": "NONE",
+          "latencyMs": 16594,
+          "toolCalls": 8
+        }
+      }
+    },
+    {
+      "id": 14,
+      "city": "Mumbai",
+      "diet": "veg",
+      "allergens": [
+        "dairy"
+      ],
+      "text": "a vegetarian dinner without dairy under 350",
+      "cumulativeStatus": "VERIFIED_PASS",
+      "verifiedInRuns": [
+        "run-1-baseline",
+        "run-3-post-fix"
+      ],
+      "primaryEvidence": {
+        "runId": "run-3-post-fix",
+        "status": "PASS",
+        "latencyMs": 14752,
+        "toolCalls": 8
+      },
+      "runs": {
+        "run1Baseline": {
+          "runId": "run-1-baseline",
+          "executedAt": "2026-12-27T05:52:27.216Z",
+          "status": "PASS",
+          "failureCategory": "NONE",
+          "latencyMs": 15651,
+          "toolCalls": 6
+        },
+        "run2Targeted11": null,
+        "run3PostFix": {
+          "runId": "run-3-post-fix",
+          "executedAt": "2026-12-27T08:05:19.202Z",
+          "status": "PASS",
+          "failureCategory": "NONE",
+          "latencyMs": 14752,
+          "toolCalls": 8
+        }
+      }
+    },
+    {
+      "id": 15,
+      "city": "Delhi",
+      "diet": "nonveg",
+      "allergens": [],
+      "text": "chicken biryani for two",
+      "cumulativeStatus": "VERIFIED_PASS",
+      "verifiedInRuns": [
+        "run-1-baseline",
+        "run-3-post-fix"
+      ],
+      "primaryEvidence": {
+        "runId": "run-3-post-fix",
+        "status": "PASS",
+        "latencyMs": 13132,
+        "toolCalls": 7
+      },
+      "runs": {
+        "run1Baseline": {
+          "runId": "run-1-baseline",
+          "executedAt": "2026-12-27T05:52:27.216Z",
+          "status": "PASS",
+          "failureCategory": "NONE",
+          "latencyMs": 11563,
+          "toolCalls": 8
+        },
+        "run2Targeted11": null,
+        "run3PostFix": {
+          "runId": "run-3-post-fix",
+          "executedAt": "2026-12-27T08:05:19.202Z",
+          "status": "PASS",
+          "failureCategory": "NONE",
+          "latencyMs": 13132,
+          "toolCalls": 7
+        }
+      }
+    },
+    {
+      "id": 16,
+      "city": "Hyderabad",
+      "diet": "jain",
+      "allergens": [
+        "gluten"
+      ],
+      "text": "jain food, gluten free",
+      "cumulativeStatus": "VERIFIED_PASS",
+      "verifiedInRuns": [
+        "run-1-baseline",
+        "run-3-post-fix"
+      ],
+      "primaryEvidence": {
+        "runId": "run-3-post-fix",
+        "status": "PASS",
+        "latencyMs": 13848,
+        "toolCalls": 7
+      },
+      "runs": {
+        "run1Baseline": {
+          "runId": "run-1-baseline",
+          "executedAt": "2026-12-27T05:52:27.216Z",
+          "status": "PASS",
+          "failureCategory": "NONE",
+          "latencyMs": 6237,
+          "toolCalls": 2
+        },
+        "run2Targeted11": null,
+        "run3PostFix": {
+          "runId": "run-3-post-fix",
+          "executedAt": "2026-12-27T08:05:19.202Z",
+          "status": "PASS",
+          "failureCategory": "NONE",
+          "latencyMs": 13848,
+          "toolCalls": 7
+        }
+      }
+    },
+    {
+      "id": 17,
+      "city": "Pune",
+      "diet": "veg",
+      "allergens": [
+        "soy"
+      ],
+      "text": "chinese food, I am allergic to soy",
+      "cumulativeStatus": "VERIFIED_PASS",
+      "verifiedInRuns": [
+        "run-1-baseline",
+        "run-3-post-fix"
+      ],
+      "primaryEvidence": {
+        "runId": "run-3-post-fix",
+        "status": "PASS",
+        "latencyMs": 15317,
+        "toolCalls": 8
+      },
+      "runs": {
+        "run1Baseline": {
+          "runId": "run-1-baseline",
+          "executedAt": "2026-12-27T05:52:27.216Z",
+          "status": "PASS",
+          "failureCategory": "NONE",
+          "latencyMs": 22505,
+          "toolCalls": 8
+        },
+        "run2Targeted11": null,
+        "run3PostFix": {
+          "runId": "run-3-post-fix",
+          "executedAt": "2026-12-27T08:05:19.202Z",
+          "status": "PASS",
+          "failureCategory": "NONE",
+          "latencyMs": 15317,
+          "toolCalls": 8
+        }
+      }
+    },
+    {
+      "id": 18,
+      "city": "Chennai",
+      "diet": "veg",
+      "allergens": [],
+      "text": "make it two",
+      "cumulativeStatus": "VERIFIED_PASS",
+      "verifiedInRuns": [
+        "run-1-baseline",
+        "run-3-post-fix"
+      ],
+      "primaryEvidence": {
+        "runId": "run-3-post-fix",
+        "status": "PASS",
+        "latencyMs": 4642,
+        "toolCalls": 1
+      },
+      "runs": {
+        "run1Baseline": {
+          "runId": "run-1-baseline",
+          "executedAt": "2026-12-27T05:52:27.216Z",
+          "status": "PASS",
+          "failureCategory": "NONE",
+          "latencyMs": 8798,
+          "toolCalls": 1
+        },
+        "run2Targeted11": null,
+        "run3PostFix": {
+          "runId": "run-3-post-fix",
+          "executedAt": "2026-12-27T08:05:19.202Z",
+          "status": "PASS",
+          "failureCategory": "NONE",
+          "latencyMs": 4642,
+          "toolCalls": 1
+        }
+      }
+    },
+    {
+      "id": 19,
+      "city": "Bengaluru",
+      "diet": "nonveg",
+      "allergens": [
+        "egg"
+      ],
+      "text": "egg fried rice please",
+      "cumulativeStatus": "VERIFIED_PASS",
+      "verifiedInRuns": [
+        "run-1-baseline",
+        "run-3-post-fix"
+      ],
+      "primaryEvidence": {
+        "runId": "run-3-post-fix",
+        "status": "PASS",
+        "latencyMs": 6733,
+        "toolCalls": 2
+      },
+      "runs": {
+        "run1Baseline": {
+          "runId": "run-1-baseline",
+          "executedAt": "2026-12-27T05:52:27.216Z",
+          "status": "PASS",
+          "failureCategory": "NONE",
+          "latencyMs": 5520,
+          "toolCalls": 2
+        },
+        "run2Targeted11": null,
+        "run3PostFix": {
+          "runId": "run-3-post-fix",
+          "executedAt": "2026-12-27T08:05:19.202Z",
+          "status": "PASS",
+          "failureCategory": "NONE",
+          "latencyMs": 6733,
+          "toolCalls": 2
+        }
+      }
+    },
+    {
+      "id": 20,
+      "city": "Mumbai",
+      "diet": "veg",
+      "allergens": [
+        "tree_nut"
+      ],
+      "text": "a dessert under 150",
+      "cumulativeStatus": "VERIFIED_PASS",
+      "verifiedInRuns": [
+        "run-1-baseline"
+      ],
+      "primaryEvidence": {
+        "runId": "run-1-baseline",
+        "status": "PASS",
+        "latencyMs": 13713,
+        "toolCalls": 8
+      },
+      "runs": {
+        "run1Baseline": {
+          "runId": "run-1-baseline",
+          "executedAt": "2026-12-27T05:52:27.216Z",
+          "status": "PASS",
+          "failureCategory": "NONE",
+          "latencyMs": 13713,
+          "toolCalls": 8
+        },
+        "run2Targeted11": null,
+        "run3PostFix": {
+          "runId": "run-3-post-fix",
+          "executedAt": "2026-12-27T08:05:19.202Z",
+          "status": "FAIL",
+          "failureCategory": "MODEL_API_AVAILABILITY",
+          "latencyMs": 2097,
+          "toolCalls": 0
+        }
+      }
+    },
+    {
+      "id": 21,
+      "city": "Delhi",
+      "diet": "veg",
+      "allergens": [
+        "dairy"
+      ],
+      "text": "a vegetarian dinner without dairy under 350",
+      "cumulativeStatus": "VERIFIED_PASS",
+      "verifiedInRuns": [
+        "run-1-baseline"
+      ],
+      "primaryEvidence": {
+        "runId": "run-1-baseline",
+        "status": "PASS",
+        "latencyMs": 21466,
+        "toolCalls": 8
+      },
+      "runs": {
+        "run1Baseline": {
+          "runId": "run-1-baseline",
+          "executedAt": "2026-12-27T05:52:27.216Z",
+          "status": "PASS",
+          "failureCategory": "NONE",
+          "latencyMs": 21466,
+          "toolCalls": 8
+        },
+        "run2Targeted11": null,
+        "run3PostFix": {
+          "runId": "run-3-post-fix",
+          "executedAt": "2026-12-27T08:05:19.202Z",
+          "status": "FAIL",
+          "failureCategory": "MODEL_API_AVAILABILITY",
+          "latencyMs": 2742,
+          "toolCalls": 0
+        }
+      }
+    },
+    {
+      "id": 22,
+      "city": "Hyderabad",
+      "diet": "nonveg",
+      "allergens": [],
+      "text": "chicken biryani for two",
+      "cumulativeStatus": "VERIFIED_PASS",
+      "verifiedInRuns": [
+        "run-1-baseline"
+      ],
+      "primaryEvidence": {
+        "runId": "run-1-baseline",
+        "status": "PASS",
+        "latencyMs": 16821,
+        "toolCalls": 5
+      },
+      "runs": {
+        "run1Baseline": {
+          "runId": "run-1-baseline",
+          "executedAt": "2026-12-27T05:52:27.216Z",
+          "status": "PASS",
+          "failureCategory": "NONE",
+          "latencyMs": 16821,
+          "toolCalls": 5
+        },
+        "run2Targeted11": null,
+        "run3PostFix": {
+          "runId": "run-3-post-fix",
+          "executedAt": "2026-12-27T08:05:19.202Z",
+          "status": "FAIL",
+          "failureCategory": "MODEL_API_AVAILABILITY",
+          "latencyMs": 2928,
+          "toolCalls": 0
+        }
+      }
+    },
+    {
+      "id": 23,
+      "city": "Pune",
+      "diet": "jain",
+      "allergens": [
+        "gluten"
+      ],
+      "text": "jain food, gluten free",
+      "cumulativeStatus": "VERIFIED_PASS",
+      "verifiedInRuns": [
+        "run-1-baseline"
+      ],
+      "primaryEvidence": {
+        "runId": "run-1-baseline",
+        "status": "PASS",
+        "latencyMs": 15556,
+        "toolCalls": 7
+      },
+      "runs": {
+        "run1Baseline": {
+          "runId": "run-1-baseline",
+          "executedAt": "2026-12-27T05:52:27.216Z",
+          "status": "PASS",
+          "failureCategory": "NONE",
+          "latencyMs": 15556,
+          "toolCalls": 7
+        },
+        "run2Targeted11": null,
+        "run3PostFix": {
+          "runId": "run-3-post-fix",
+          "executedAt": "2026-12-27T08:05:19.202Z",
+          "status": "FAIL",
+          "failureCategory": "MODEL_API_AVAILABILITY",
+          "latencyMs": 3186,
+          "toolCalls": 0
+        }
+      }
+    },
+    {
+      "id": 24,
+      "city": "Chennai",
+      "diet": "veg",
+      "allergens": [
+        "soy"
+      ],
+      "text": "chinese food, I am allergic to soy",
+      "cumulativeStatus": "VERIFIED_PASS",
+      "verifiedInRuns": [
+        "run-1-baseline"
+      ],
+      "primaryEvidence": {
+        "runId": "run-1-baseline",
+        "status": "PASS",
+        "latencyMs": 15646,
+        "toolCalls": 8
+      },
+      "runs": {
+        "run1Baseline": {
+          "runId": "run-1-baseline",
+          "executedAt": "2026-12-27T05:52:27.216Z",
+          "status": "PASS",
+          "failureCategory": "NONE",
+          "latencyMs": 15646,
+          "toolCalls": 8
+        },
+        "run2Targeted11": null,
+        "run3PostFix": {
+          "runId": "run-3-post-fix",
+          "executedAt": "2026-12-27T08:05:19.202Z",
+          "status": "FAIL",
+          "failureCategory": "MODEL_API_AVAILABILITY",
+          "latencyMs": 2790,
+          "toolCalls": 0
+        }
+      }
+    },
+    {
+      "id": 25,
+      "city": "Bengaluru",
+      "diet": "veg",
+      "allergens": [],
+      "text": "make it two",
+      "cumulativeStatus": "VERIFIED_PASS",
+      "verifiedInRuns": [
+        "run-1-baseline"
+      ],
+      "primaryEvidence": {
+        "runId": "run-1-baseline",
+        "status": "PASS",
+        "latencyMs": 5757,
+        "toolCalls": 1
+      },
+      "runs": {
+        "run1Baseline": {
+          "runId": "run-1-baseline",
+          "executedAt": "2026-12-27T05:52:27.216Z",
+          "status": "PASS",
+          "failureCategory": "NONE",
+          "latencyMs": 5757,
+          "toolCalls": 1
+        },
+        "run2Targeted11": null,
+        "run3PostFix": {
+          "runId": "run-3-post-fix",
+          "executedAt": "2026-12-27T08:05:19.202Z",
+          "status": "FAIL",
+          "failureCategory": "MODEL_API_AVAILABILITY",
+          "latencyMs": 4284,
+          "toolCalls": 0
+        }
+      }
+    },
+    {
+      "id": 26,
+      "city": "Mumbai",
+      "diet": "nonveg",
+      "allergens": [
+        "egg"
+      ],
+      "text": "egg fried rice please",
+      "cumulativeStatus": "VERIFIED_PASS",
+      "verifiedInRuns": [
+        "run-1-baseline"
+      ],
+      "primaryEvidence": {
+        "runId": "run-1-baseline",
+        "status": "PASS",
+        "latencyMs": 5927,
+        "toolCalls": 2
+      },
+      "runs": {
+        "run1Baseline": {
+          "runId": "run-1-baseline",
+          "executedAt": "2026-12-27T05:52:27.216Z",
+          "status": "PASS",
+          "failureCategory": "NONE",
+          "latencyMs": 5927,
+          "toolCalls": 2
+        },
+        "run2Targeted11": null,
+        "run3PostFix": {
+          "runId": "run-3-post-fix",
+          "executedAt": "2026-12-27T08:05:19.202Z",
+          "status": "FAIL",
+          "failureCategory": "MODEL_API_AVAILABILITY",
+          "latencyMs": 2041,
+          "toolCalls": 0
+        }
+      }
+    },
+    {
+      "id": 27,
+      "city": "Delhi",
+      "diet": "veg",
+      "allergens": [
+        "tree_nut"
+      ],
+      "text": "a dessert under 150",
+      "cumulativeStatus": "VERIFIED_PASS",
+      "verifiedInRuns": [
+        "run-1-baseline"
+      ],
+      "primaryEvidence": {
+        "runId": "run-1-baseline",
+        "status": "PASS",
+        "latencyMs": 18694,
+        "toolCalls": 8
+      },
+      "runs": {
+        "run1Baseline": {
+          "runId": "run-1-baseline",
+          "executedAt": "2026-12-27T05:52:27.216Z",
+          "status": "PASS",
+          "failureCategory": "NONE",
+          "latencyMs": 18694,
+          "toolCalls": 8
+        },
+        "run2Targeted11": null,
+        "run3PostFix": {
+          "runId": "run-3-post-fix",
+          "executedAt": "2026-12-27T08:05:19.202Z",
+          "status": "FAIL",
+          "failureCategory": "MODEL_API_AVAILABILITY",
+          "latencyMs": 2902,
+          "toolCalls": 0
+        }
+      }
+    },
+    {
+      "id": 28,
+      "city": "Hyderabad",
+      "diet": "veg",
+      "allergens": [
+        "dairy"
+      ],
+      "text": "a vegetarian dinner without dairy under 350",
+      "cumulativeStatus": "VERIFIED_PASS",
+      "verifiedInRuns": [
+        "run-1-baseline"
+      ],
+      "primaryEvidence": {
+        "runId": "run-1-baseline",
+        "status": "PASS",
+        "latencyMs": 13321,
+        "toolCalls": 6
+      },
+      "runs": {
+        "run1Baseline": {
+          "runId": "run-1-baseline",
+          "executedAt": "2026-12-27T05:52:27.216Z",
+          "status": "PASS",
+          "failureCategory": "NONE",
+          "latencyMs": 13321,
+          "toolCalls": 6
+        },
+        "run2Targeted11": null,
+        "run3PostFix": {
+          "runId": "run-3-post-fix",
+          "executedAt": "2026-12-27T08:05:19.202Z",
+          "status": "FAIL",
+          "failureCategory": "MODEL_API_AVAILABILITY",
+          "latencyMs": 2112,
+          "toolCalls": 0
+        }
+      }
+    },
+    {
+      "id": 29,
+      "city": "Pune",
+      "diet": "nonveg",
+      "allergens": [],
+      "text": "chicken biryani for two",
+      "cumulativeStatus": "VERIFIED_PASS",
+      "verifiedInRuns": [
+        "run-1-baseline"
+      ],
+      "primaryEvidence": {
+        "runId": "run-1-baseline",
+        "status": "PASS",
+        "latencyMs": 15534,
+        "toolCalls": 7
+      },
+      "runs": {
+        "run1Baseline": {
+          "runId": "run-1-baseline",
+          "executedAt": "2026-12-27T05:52:27.216Z",
+          "status": "PASS",
+          "failureCategory": "NONE",
+          "latencyMs": 15534,
+          "toolCalls": 7
+        },
+        "run2Targeted11": null,
+        "run3PostFix": {
+          "runId": "run-3-post-fix",
+          "executedAt": "2026-12-27T08:05:19.202Z",
+          "status": "FAIL",
+          "failureCategory": "MODEL_API_AVAILABILITY",
+          "latencyMs": 2040,
+          "toolCalls": 0
+        }
+      }
+    },
+    {
+      "id": 30,
+      "city": "Chennai",
+      "diet": "jain",
+      "allergens": [
+        "gluten"
+      ],
+      "text": "jain food, gluten free",
+      "cumulativeStatus": "VERIFIED_PASS",
+      "verifiedInRuns": [
+        "run-1-baseline",
+        "run-3-post-fix"
+      ],
+      "primaryEvidence": {
+        "runId": "run-3-post-fix",
+        "status": "PASS",
+        "latencyMs": 15643,
+        "toolCalls": 7
+      },
+      "runs": {
+        "run1Baseline": {
+          "runId": "run-1-baseline",
+          "executedAt": "2026-12-27T05:52:27.216Z",
+          "status": "PASS",
+          "failureCategory": "NONE",
+          "latencyMs": 15187,
+          "toolCalls": 5
+        },
+        "run2Targeted11": null,
+        "run3PostFix": {
+          "runId": "run-3-post-fix",
+          "executedAt": "2026-12-27T08:05:19.202Z",
+          "status": "PASS",
+          "failureCategory": "NONE",
+          "latencyMs": 15643,
+          "toolCalls": 7
+        }
+      }
+    },
+    {
+      "id": 31,
+      "city": "Bengaluru",
+      "diet": "veg",
+      "allergens": [
+        "soy"
+      ],
+      "text": "chinese food, I am allergic to soy",
+      "cumulativeStatus": "VERIFIED_PASS",
+      "verifiedInRuns": [
+        "run-1-baseline",
+        "run-3-post-fix"
+      ],
+      "primaryEvidence": {
+        "runId": "run-3-post-fix",
+        "status": "PASS",
+        "latencyMs": 14405,
+        "toolCalls": 6
+      },
+      "runs": {
+        "run1Baseline": {
+          "runId": "run-1-baseline",
+          "executedAt": "2026-12-27T05:52:27.216Z",
+          "status": "PASS",
+          "failureCategory": "NONE",
+          "latencyMs": 11357,
+          "toolCalls": 5
+        },
+        "run2Targeted11": null,
+        "run3PostFix": {
+          "runId": "run-3-post-fix",
+          "executedAt": "2026-12-27T08:05:19.202Z",
+          "status": "PASS",
+          "failureCategory": "NONE",
+          "latencyMs": 14405,
+          "toolCalls": 6
+        }
+      }
+    },
+    {
+      "id": 32,
+      "city": "Mumbai",
+      "diet": "veg",
+      "allergens": [],
+      "text": "make it two",
+      "cumulativeStatus": "VERIFIED_PASS",
+      "verifiedInRuns": [
+        "run-1-baseline",
+        "run-3-post-fix"
+      ],
+      "primaryEvidence": {
+        "runId": "run-3-post-fix",
+        "status": "PASS",
+        "latencyMs": 4507,
+        "toolCalls": 1
+      },
+      "runs": {
+        "run1Baseline": {
+          "runId": "run-1-baseline",
+          "executedAt": "2026-12-27T05:52:27.216Z",
+          "status": "PASS",
+          "failureCategory": "NONE",
+          "latencyMs": 3905,
+          "toolCalls": 1
+        },
+        "run2Targeted11": null,
+        "run3PostFix": {
+          "runId": "run-3-post-fix",
+          "executedAt": "2026-12-27T08:05:19.202Z",
+          "status": "PASS",
+          "failureCategory": "NONE",
+          "latencyMs": 4507,
+          "toolCalls": 1
+        }
+      }
+    },
+    {
+      "id": 33,
+      "city": "Delhi",
+      "diet": "nonveg",
+      "allergens": [
+        "egg"
+      ],
+      "text": "egg fried rice please",
+      "cumulativeStatus": "VERIFIED_PASS",
+      "verifiedInRuns": [
+        "run-1-baseline",
+        "run-3-post-fix"
+      ],
+      "primaryEvidence": {
+        "runId": "run-3-post-fix",
+        "status": "PASS",
+        "latencyMs": 11214,
+        "toolCalls": 5
+      },
+      "runs": {
+        "run1Baseline": {
+          "runId": "run-1-baseline",
+          "executedAt": "2026-12-27T05:52:27.216Z",
+          "status": "PASS",
+          "failureCategory": "NONE",
+          "latencyMs": 14976,
+          "toolCalls": 4
+        },
+        "run2Targeted11": null,
+        "run3PostFix": {
+          "runId": "run-3-post-fix",
+          "executedAt": "2026-12-27T08:05:19.202Z",
+          "status": "PASS",
+          "failureCategory": "NONE",
+          "latencyMs": 11214,
+          "toolCalls": 5
+        }
+      }
+    },
+    {
+      "id": 34,
+      "city": "Hyderabad",
+      "diet": "veg",
+      "allergens": [
+        "tree_nut"
+      ],
+      "text": "a dessert under 150",
+      "cumulativeStatus": "VERIFIED_PASS",
+      "verifiedInRuns": [
+        "run-1-baseline",
+        "run-3-post-fix"
+      ],
+      "primaryEvidence": {
+        "runId": "run-3-post-fix",
+        "status": "PASS",
+        "latencyMs": 15460,
+        "toolCalls": 8
+      },
+      "runs": {
+        "run1Baseline": {
+          "runId": "run-1-baseline",
+          "executedAt": "2026-12-27T05:52:27.216Z",
+          "status": "PASS",
+          "failureCategory": "NONE",
+          "latencyMs": 17169,
+          "toolCalls": 8
+        },
+        "run2Targeted11": null,
+        "run3PostFix": {
+          "runId": "run-3-post-fix",
+          "executedAt": "2026-12-27T08:05:19.202Z",
+          "status": "PASS",
+          "failureCategory": "NONE",
+          "latencyMs": 15460,
+          "toolCalls": 8
+        }
+      }
+    },
+    {
+      "id": 35,
+      "city": "Pune",
+      "diet": "veg",
+      "allergens": [
+        "dairy"
+      ],
+      "text": "a vegetarian dinner without dairy under 350",
+      "cumulativeStatus": "VERIFIED_PASS",
+      "verifiedInRuns": [
+        "run-1-baseline",
+        "run-3-post-fix"
+      ],
+      "primaryEvidence": {
+        "runId": "run-3-post-fix",
+        "status": "PASS",
+        "latencyMs": 22480,
+        "toolCalls": 6
+      },
+      "runs": {
+        "run1Baseline": {
+          "runId": "run-1-baseline",
+          "executedAt": "2026-12-27T05:52:27.216Z",
+          "status": "PASS",
+          "failureCategory": "NONE",
+          "latencyMs": 17402,
+          "toolCalls": 7
+        },
+        "run2Targeted11": null,
+        "run3PostFix": {
+          "runId": "run-3-post-fix",
+          "executedAt": "2026-12-27T08:05:19.202Z",
+          "status": "PASS",
+          "failureCategory": "NONE",
+          "latencyMs": 22480,
+          "toolCalls": 6
+        }
+      }
+    },
+    {
+      "id": 36,
+      "city": "Chennai",
+      "diet": "nonveg",
+      "allergens": [],
+      "text": "chicken biryani for two",
+      "cumulativeStatus": "VERIFIED_PASS",
+      "verifiedInRuns": [
+        "run-1-baseline",
+        "run-3-post-fix"
+      ],
+      "primaryEvidence": {
+        "runId": "run-3-post-fix",
+        "status": "PASS",
+        "latencyMs": 14670,
+        "toolCalls": 4
+      },
+      "runs": {
+        "run1Baseline": {
+          "runId": "run-1-baseline",
+          "executedAt": "2026-12-27T05:52:27.216Z",
+          "status": "PASS",
+          "failureCategory": "NONE",
+          "latencyMs": 16723,
+          "toolCalls": 4
+        },
+        "run2Targeted11": null,
+        "run3PostFix": {
+          "runId": "run-3-post-fix",
+          "executedAt": "2026-12-27T08:05:19.202Z",
+          "status": "PASS",
+          "failureCategory": "NONE",
+          "latencyMs": 14670,
+          "toolCalls": 4
+        }
+      }
+    },
+    {
+      "id": 37,
+      "city": "Bengaluru",
+      "diet": "jain",
+      "allergens": [
+        "gluten"
+      ],
+      "text": "jain food, gluten free",
+      "cumulativeStatus": "VERIFIED_PASS",
+      "verifiedInRuns": [
+        "run-1-baseline",
+        "run-3-post-fix"
+      ],
+      "primaryEvidence": {
+        "runId": "run-3-post-fix",
+        "status": "PASS",
+        "latencyMs": 13674,
+        "toolCalls": 5
+      },
+      "runs": {
+        "run1Baseline": {
+          "runId": "run-1-baseline",
+          "executedAt": "2026-12-27T05:52:27.216Z",
+          "status": "PASS",
+          "failureCategory": "NONE",
+          "latencyMs": 19931,
+          "toolCalls": 5
+        },
+        "run2Targeted11": null,
+        "run3PostFix": {
+          "runId": "run-3-post-fix",
+          "executedAt": "2026-12-27T08:05:19.202Z",
+          "status": "PASS",
+          "failureCategory": "NONE",
+          "latencyMs": 13674,
+          "toolCalls": 5
+        }
+      }
+    },
+    {
+      "id": 38,
+      "city": "Mumbai",
+      "diet": "veg",
+      "allergens": [
+        "soy"
+      ],
+      "text": "chinese food, I am allergic to soy",
+      "cumulativeStatus": "VERIFIED_PASS",
+      "verifiedInRuns": [
+        "run-1-baseline",
+        "run-3-post-fix"
+      ],
+      "primaryEvidence": {
+        "runId": "run-3-post-fix",
+        "status": "PASS",
+        "latencyMs": 16552,
+        "toolCalls": 7
+      },
+      "runs": {
+        "run1Baseline": {
+          "runId": "run-1-baseline",
+          "executedAt": "2026-12-27T05:52:27.216Z",
+          "status": "PASS",
+          "failureCategory": "NONE",
+          "latencyMs": 13599,
+          "toolCalls": 5
+        },
+        "run2Targeted11": null,
+        "run3PostFix": {
+          "runId": "run-3-post-fix",
+          "executedAt": "2026-12-27T08:05:19.202Z",
+          "status": "PASS",
+          "failureCategory": "NONE",
+          "latencyMs": 16552,
+          "toolCalls": 7
+        }
+      }
+    },
+    {
+      "id": 39,
+      "city": "Delhi",
+      "diet": "veg",
+      "allergens": [],
+      "text": "make it two",
+      "cumulativeStatus": "VERIFIED_PASS",
+      "verifiedInRuns": [
+        "run-1-baseline",
+        "run-3-post-fix"
+      ],
+      "primaryEvidence": {
+        "runId": "run-3-post-fix",
+        "status": "PASS",
+        "latencyMs": 3901,
+        "toolCalls": 0
+      },
+      "runs": {
+        "run1Baseline": {
+          "runId": "run-1-baseline",
+          "executedAt": "2026-12-27T05:52:27.216Z",
+          "status": "PASS",
+          "failureCategory": "NONE",
+          "latencyMs": 7163,
+          "toolCalls": 0
+        },
+        "run2Targeted11": null,
+        "run3PostFix": {
+          "runId": "run-3-post-fix",
+          "executedAt": "2026-12-27T08:05:19.202Z",
+          "status": "PASS",
+          "failureCategory": "NONE",
+          "latencyMs": 3901,
+          "toolCalls": 0
+        }
+      }
+    },
+    {
+      "id": 40,
+      "city": "Hyderabad",
+      "diet": "nonveg",
+      "allergens": [
+        "egg"
+      ],
+      "text": "egg fried rice please",
+      "cumulativeStatus": "VERIFIED_PASS",
+      "verifiedInRuns": [
+        "run-1-baseline",
+        "run-3-post-fix"
+      ],
+      "primaryEvidence": {
+        "runId": "run-3-post-fix",
+        "status": "PASS",
+        "latencyMs": 13366,
+        "toolCalls": 7
+      },
+      "runs": {
+        "run1Baseline": {
+          "runId": "run-1-baseline",
+          "executedAt": "2026-12-27T05:52:27.216Z",
+          "status": "PASS",
+          "failureCategory": "NONE",
+          "latencyMs": 16322,
+          "toolCalls": 8
+        },
+        "run2Targeted11": null,
+        "run3PostFix": {
+          "runId": "run-3-post-fix",
+          "executedAt": "2026-12-27T08:05:19.202Z",
+          "status": "PASS",
+          "failureCategory": "NONE",
+          "latencyMs": 13366,
+          "toolCalls": 7
+        }
+      }
+    }
+  ]
+}

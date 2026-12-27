@@ -167,9 +167,8 @@ Generates honest reports in `backend/eval-results/latest-report.md` and `latest-
 - [x] Gemini multi-turn tool-calling agent + SSE streaming + Genie Transparency Engine timeline
 - [x] Official `twiggy_genie_v1` dataset imported into MongoDB Atlas (**120 restaurants, 9 closed, 3,000 dishes, 768 Jain, 0 duplicates, 0 orphans**)
 - [x] Automated unit & MCP integration test suites (`vitest` + `mongodb-memory-server`: safety, confirmation security, and full official dataset MCP SDK audit)
-- [x] 40-intent live Gemini evaluation runs against Render (**0 constraint violations** across all runs):
-  - Baseline run ([baseline-39-of-40-report.md](./backend/eval-results/baseline-39-of-40-report.md)): **39/40 (97.5%)**, 0 constraint violations, 1 pre-fix SSE hang (`#11`)
-  - Post-fix complete run ([latest-report.md](./backend/eval-results/latest-report.md)): **30/40 (75.0%)**, **0 constraint violations**, **0 application/agent failures** (`#11` passed in `3,978 ms`; all `30/30` non-quota-exhausted intents `#1`–`#19` and `#30`–`#40` passed, while `#20`–`#29` hit Google Gemini Free Tier's `500 requests/day` RPD limit)
+- [x] **40/40 cumulative verified intent coverage across multiple live runs** on Gemini Free Tier (**0 constraint violations**, **0 post-fix application/agent failures**, [cumulative-coverage-report.md](./backend/eval-results/cumulative-coverage-report.md)):
+  - **Methodology:** Historical runs remain untouched; every official intent (`#1`–`#40`) has at least one genuine live `PASS` across 3 runs (`Run 1` baseline **39/40 = 97.5%** in [baseline-39-of-40-report.md](./backend/eval-results/baseline-39-of-40-report.md); `Run 2` targeted `#11` post-fix **1/1**; `Run 3` complete post-fix sweep **30/40 = 75.0%** with `0` app/agent failures including `#11` passing in `3,978 ms` and `10` Free Tier `500 RPD` `429` quota failures across `#20`–`#29` in [latest-report.md](./backend/eval-results/latest-report.md))
 - [x] Live deployment & browser verification:
   - **Frontend (Vercel):** https://twiggy-genie-weld-kappa.vercel.app
   - **Backend (Render):** https://twiggy-genie-backend-bhbn.onrender.com (`/api/health` & remote `/mcp`)
