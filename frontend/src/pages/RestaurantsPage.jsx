@@ -215,7 +215,27 @@ export function RestaurantsPage() {
           <EmptyState
             icon={Store}
             title="No restaurants found"
-            description="Try clearing a filter or switching city to see open kitchens."
+            description="Official catalog covers Bengaluru, Chennai, Delhi, Hyderabad, Mumbai, and Pune. Try clearing a filter or switching city."
+            action={
+              <button
+                type="button"
+                onClick={() =>
+                  setFilters({
+                    q: '',
+                    city: '',
+                    cuisine: '',
+                    veg: false,
+                    jain: false,
+                    openOnly: false,
+                    maxPrice: '',
+                    sort: 'rating',
+                  })
+                }
+                className="btn-secondary"
+              >
+                Reset filters
+              </button>
+            }
           />
         ) : (
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

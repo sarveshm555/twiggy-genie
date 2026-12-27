@@ -36,10 +36,12 @@ export function DashboardPage() {
   const [recentOrders, setRecentOrders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [addingDishId, setAddingDishId] = useState(null);
+  const [cityFallbackNotice, setCityFallbackNotice] = useState('');
 
   useEffect(() => {
     const timer = setTimeout(async () => {
       setLoading(true);
+      setCityFallbackNotice('');
       try {
         const params = { openOnly: 'true', sort: 'rating', limit: 6 };
         if (user?.profile?.city) params.city = user.profile.city;
@@ -47,7 +49,21 @@ export function DashboardPage() {
         if (query.trim()) params.q = query.trim();
 
         const { data } = await api.get('/restaurants', { params });
-        const list = data.restaurants || [];
+        let list = data.restaurants || [];
+
+        if (list.length === 0 && user?.profile?.city && !selectedCuisine && !query.trim()) {
+          const fallbackRes = await api.get('/restaurants', {
+            params: { openOnly: 'true', sort: 'rating', limit: 6 },
+          });
+          const fallbackList = fallbackRes.data?.restaurants || [];
+          if (fallbackList.length > 0) {
+            list = fallbackList;
+            setCityFallbackNotice(
+              `No catalog kitchens in ${user.profile.city} — showing top verified kitchens across India`
+            );
+          }
+        }
+
         setRestaurants(list);
 
         if (list.length > 0) {
@@ -115,6 +131,12 @@ export function DashboardPage() {
                 ? `Welcome back, ${user.name.split(' ')[0]}`
                 : 'Discover AI-Verified Food'}
             </h1>
+            {cityFallbackNotice && (
+              <p className="mt-1.5 inline-flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-0.5 text-[11px] font-medium text-amber-400">
+                <MapPin className="h-3 w-3" />
+                {cityFallbackNotice}
+              </p>
+            )}
           </div>
 
           <Link to="/genie" className="btn-primary w-fit text-xs sm:text-sm">

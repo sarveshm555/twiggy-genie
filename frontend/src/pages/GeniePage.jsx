@@ -591,8 +591,8 @@ export function GeniePage() {
                   sendMessage();
                 }
               }}
-              placeholder="Ask Genie… e.g. 'Find something spicy under ₹300 in Bengaluru'"
-              className="input-dark max-h-28 resize-none py-2.5"
+              placeholder="Ask Genie… e.g. 'Spicy veg under ₹300'"
+              className="input-dark min-h-[44px] max-h-28 resize-none py-2.5 leading-snug"
             />
             <Button type="submit" disabled={!input.trim()} loading={sending} className="shrink-0">
               <Send className="h-4 w-4" />

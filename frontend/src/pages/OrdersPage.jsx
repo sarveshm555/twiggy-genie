@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import { ReceiptText, RefreshCw, XCircle, CheckCircle2, Clock } from 'lucide-react';
 import {
   ResponsiveContainer,
@@ -174,7 +173,13 @@ export function OrdersPage() {
                           fontSize: '12px',
                         }}
                       />
-                      <Bar dataKey="total" fill="#FF6845" radius={[8, 8, 0, 0]} />
+                      <Bar
+                        dataKey="total"
+                        fill="#FF6845"
+                        radius={[8, 8, 0, 0]}
+                        maxBarSize={48}
+                        isAnimationActive={false}
+                      />
                     </BarChart>
                   </ResponsiveContainer>
                 </div>
@@ -186,12 +191,7 @@ export function OrdersPage() {
               const isCancelled = order.status === 'CANCELLED';
 
               return (
-                <motion.div
-                  key={order.orderNumber}
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="glass-panel p-5"
-                >
+                <div key={order.orderNumber} className="glass-panel p-5 transition hover:border-white/20">
                   <div className="flex flex-wrap items-start justify-between gap-3 border-b border-white/10 pb-4">
                     <div>
                       <div className="flex flex-wrap items-center gap-2">
@@ -285,7 +285,7 @@ export function OrdersPage() {
                       </Button>
                     </div>
                   )}
-                </motion.div>
+                </div>
               );
             })}
           </div>

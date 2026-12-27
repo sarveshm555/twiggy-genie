@@ -37,25 +37,25 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-canvas/80 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <Link to="/" className="flex items-center gap-3">
+        <Link to="/" className="flex shrink-0 items-center gap-2.5">
           <GenieOrb size="sm" />
           <div className="leading-tight">
-            <span className="block font-display text-lg font-bold tracking-tight text-white">
+            <span className="block font-display text-base font-bold tracking-tight text-white lg:text-lg">
               Twiggy Genie
             </span>
-            <span className="block font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-flame-400">
+            <span className="hidden font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-flame-400 xl:block">
               AI Food Commerce
             </span>
           </div>
         </Link>
 
-        <nav className="hidden items-center gap-1 md:flex">
+        <nav className="hidden items-center gap-0.5 md:flex lg:gap-1">
           {navItems.map(({ to, label, icon: Icon }) => (
             <NavLink
               key={to}
               to={to}
               className={({ isActive }) =>
-                `inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-sm font-medium transition ${
+                `inline-flex items-center gap-1.5 rounded-xl px-2.5 py-2 text-xs font-medium transition lg:gap-2 lg:px-3.5 lg:text-sm ${
                   isActive
                     ? 'bg-flame-500/15 text-flame-400 ring-1 ring-flame-500/30'
                     : 'text-muted hover:bg-white/[0.06] hover:text-white'
@@ -68,7 +68,7 @@ export function Navbar() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-2.5 md:flex">
+        <div className="hidden shrink-0 items-center gap-2 md:flex lg:gap-2.5">
           <Link
             to="/cart"
             className="relative inline-flex items-center gap-2 rounded-xl border border-white/10 bg-surface px-3.5 py-2 text-sm font-semibold text-white transition hover:border-flame-500/40 hover:bg-elevated"

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ShieldCheck, AlertTriangle, Clock, MapPin, CheckCircle2 } from 'lucide-react';
 import { Button } from '../ui/Button';
 import { Badge } from '../ui/Badge';
@@ -6,11 +6,32 @@ import { formatEta, formatINR } from '../../lib/format';
 
 export function OrderPreviewCard({ preview, onConfirm, confirming = false, onCancel }) {
   const [highValueAck, setHighValueAck] = useState(false);
+  const [remainingSec, setRemainingSec] = useState(null);
+
+  useEffect(() => {
+    setHighValueAck(false);
+    if (!preview?.expiresAt) {
+      setRemainingSec(preview?.expiresInSeconds ?? null);
+      return undefined;
+    }
+    const updateRemaining = () => {
+      const diff = Math.max(0, Math.floor((new Date(preview.expiresAt).getTime() - Date.now()) / 1000));
+      setRemainingSec(diff);
+    };
+    updateRemaining();
+    const id = setInterval(updateRemaining, 1000);
+    return () => clearInterval(id);
+  }, [preview?.confirmationId, preview?.expiresAt, preview?.expiresInSeconds]);
 
   if (!preview) return null;
 
+  const isExpired = remainingSec !== null && remainingSec <= 0;
   const needsExtra = Boolean(preview.requiresHighValueConfirmation);
-  const canSubmit = !needsExtra || highValueAck;
+  const canSubmit = !isExpired && (!needsExtra || highValueAck);
+  const formattedCountdown =
+    remainingSec !== null
+      ? `${Math.floor(remainingSec / 60)}:${String(remainingSec % 60).padStart(2, '0')}`
+      : null;
 
   return (
     <div className="glass-elevated border-flame-500/35 p-5 shadow-glow">
@@ -28,9 +49,20 @@ export function OrderPreviewCard({ preview, onConfirm, confirming = false, onCan
           <h4 className="mt-2 font-display text-lg font-semibold text-white">
             {preview.restaurant?.name}
           </h4>
-          <p className="mt-0.5 truncate font-mono text-[11px] text-muted">
-            Confirmation ID: {preview.confirmationId}
-          </p>
+          <div className="mt-0.5 flex flex-wrap items-center gap-2 font-mono text-[11px] text-muted">
+            <span className="truncate">ID: {preview.confirmationId}</span>
+            {formattedCountdown && (
+              <span
+                className={`rounded-md px-1.5 py-0.5 font-semibold ${
+                  isExpired
+                    ? 'bg-danger-500/20 text-danger-400'
+                    : 'bg-amber-500/15 text-amber-400'
+                }`}
+              >
+                {isExpired ? 'Expired — re-preview' : `Expires in ${formattedCountdown}`}
+              </span>
+            )}
+          </div>
         </div>
         <div className="shrink-0 text-right">
           <div className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-canvas px-2.5 py-1 text-xs font-medium text-white">
