@@ -28,6 +28,22 @@ const SUGGESTED_PROMPTS = [
   'Preview my order so I can confirm it.',
 ];
 
+function formatGenieError(rawMessage) {
+  const raw = String(rawMessage || 'Genie encountered an error.');
+  if (/429|RESOURCE_EXHAUSTED|rate[- ]limit|quota/i.test(raw)) {
+    const retryMatch = raw.match(/retry in\s+(\d+)/i);
+    const waitText = retryMatch ? `~${retryMatch[1]}s` : 'a minute';
+    return `Gemini Free Tier rate limit reached (15 requests/min). Please wait ${waitText} and try again, or browse restaurants directly.`;
+  }
+  if (/503|UNAVAILABLE|high demand/i.test(raw)) {
+    return 'Gemini is temporarily experiencing high demand. Please retry in a few seconds.';
+  }
+  if (/404|NOT_FOUND/i.test(raw)) {
+    return 'The configured Gemini model is unavailable. Check GEMINI_MODEL on the backend.';
+  }
+  return raw.length > 220 ? `${raw.slice(0, 220)}…` : raw;
+}
+
 export function GeniePage() {
   const { user, isAuthenticated } = useAuth();
   const { cart, setCart, addItem, fetchCart } = useCart();
@@ -207,7 +223,15 @@ export function GeniePage() {
             setLatestPreview(payload.preview);
             setRightTab('cart');
           } else if (eventName === 'error') {
-            setError(payload.message || 'Genie encountered an error.');
+            const friendly = formatGenieError(payload.message);
+            setError(friendly);
+            setMessages((prev) =>
+              prev.map((m, idx) =>
+                idx === tempAssistantIdx
+                  ? { ...m, content: m.content || friendly, streaming: false }
+                  : m
+              )
+            );
           } else if (eventName === 'done') {
             setMessages((prev) =>
               prev.map((m, idx) =>
@@ -418,7 +442,7 @@ export function GeniePage() {
           {error && (
             <div className="mx-4 mt-3 flex items-start gap-2 rounded-xl border border-crimson-100 bg-crimson-50 px-3 py-2 text-xs text-crimson-700">
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
-              <span>{error}</span>
+              <span className="min-w-0 break-words">{error}</span>
             </div>
           )}
 
