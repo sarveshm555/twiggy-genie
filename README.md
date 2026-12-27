@@ -392,6 +392,9 @@ TWIGGY GENIE/
 
 ## 16. Application Screenshots
 
+### Landing Page Hero & Judge Demo Mode Entry
+![Twiggy Genie Landing Page](docs/screenshots/landing.png)
+
 ### 3-Column Dark Dashboard (with Smart Catalog Fallback)
 ![Twiggy Genie Dashboard](docs/screenshots/dashboard.png)
 
