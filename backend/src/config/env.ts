@@ -12,7 +12,7 @@ const EnvSchema = z.object({
   JWT_EXPIRES_IN: z.string().default('7d'),
   EVAL_TOKEN_EXPIRES_IN: z.string().default('2h'),
   GEMINI_API_KEY: z.string().default(''),
-  GEMINI_MODEL: z.string().default('gemini-2.5-flash'),
+  GEMINI_MODEL: z.string().default('gemini-3.5-flash-lite'),
   CURRENCY: z.literal('INR').default('INR'),
   DELIVERY_FEE_FLAT: z.coerce.number().nonnegative().default(35),
   FREE_DELIVERY_THRESHOLD: z.coerce.number().nonnegative().default(499),

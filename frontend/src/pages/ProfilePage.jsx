@@ -14,7 +14,7 @@ export function ProfilePage() {
     diet: 'veg',
     allergens: [],
     defaultBudget: 500,
-    city: 'Coimbatore',
+    city: 'Bengaluru',
     address: '',
   });
   const [saving, setSaving] = useState(false);
@@ -28,7 +28,7 @@ export function ProfilePage() {
         diet: user.profile?.diet || 'veg',
         allergens: user.profile?.allergens || [],
         defaultBudget: user.profile?.defaultBudget ?? 500,
-        city: user.profile?.city || 'Coimbatore',
+        city: user.profile?.city || 'Bengaluru',
         address: user.profile?.address || '',
       });
     }

@@ -73,13 +73,29 @@ async function runSseChat(baseUrl: string, token: string, message: string) {
   if (!res.ok) throw new Error(`Chat HTTP ${res.status}`);
 
   const raw = await res.text();
-  let donePayload: Record<string, unknown> = {};
+  let donePayload: Record<string, unknown> | null = null;
+  let errorMessage: string | null = null;
   for (const frame of raw.split('\n\n')) {
     const eventLine = frame.split('\n').find((l) => l.startsWith('event:'));
     const dataLine = frame.split('\n').find((l) => l.startsWith('data:'));
-    if (eventLine?.slice(6).trim() === 'done' && dataLine) {
+    const eventName = eventLine?.slice(6).trim();
+    if (eventName === 'error' && dataLine) {
+      try {
+        const parsed = JSON.parse(dataLine.slice(5).trim()) as { message?: string };
+        errorMessage = parsed.message ?? 'SSE error event';
+      } catch {
+        errorMessage = dataLine.slice(5).trim();
+      }
+    }
+    if (eventName === 'done' && dataLine) {
       donePayload = JSON.parse(dataLine.slice(5).trim());
     }
+  }
+  if (errorMessage) {
+    throw new Error(`SSE error: ${errorMessage}`);
+  }
+  if (!donePayload) {
+    throw new Error('SSE stream ended without a done event.');
   }
   return donePayload;
 }

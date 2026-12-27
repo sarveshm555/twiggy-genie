@@ -28,7 +28,7 @@ export function AuthPage() {
     diet: 'veg',
     allergens: [],
     defaultBudget: 500,
-    city: 'Coimbatore',
+    city: 'Bengaluru',
     address: '',
   });
 
@@ -296,7 +296,7 @@ export function AuthPage() {
                         value={form.city}
                         onChange={(e) => setForm({ ...form, city: e.target.value })}
                         className="input-field"
-                        placeholder="Coimbatore"
+                        placeholder="Bengaluru"
                       />
                     </div>
                     <div>
