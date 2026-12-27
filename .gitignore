@@ -30,6 +30,7 @@ Thumbs.db
 .idea/
 *.swp
 
-# Build caches
+# Build caches & deploy links
 .vite/
+.vercel/
 *.tsbuildinfo
