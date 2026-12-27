@@ -221,14 +221,22 @@ export async function runGenieAgentTurn(params: {
   let finalText = '';
 
   for (let stepIdx = 0; stepIdx < MAX_TOOL_ITERATIONS; stepIdx++) {
-    const response = await ai.models.generateContent({
-      model: env.GEMINI_MODEL,
-      contents,
-      config: {
-        systemInstruction: buildSystemInstruction(params.user),
-        temperature: 0.2,
-        tools: [{ functionDeclarations: GEMINI_TOOL_DECLARATIONS }],
-      },
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const response = await Promise.race([
+      ai.models.generateContent({
+        model: env.GEMINI_MODEL,
+        contents,
+        config: {
+          systemInstruction: buildSystemInstruction(params.user),
+          temperature: 0.2,
+          tools: [{ functionDeclarations: GEMINI_TOOL_DECLARATIONS }],
+        },
+      }),
+      new Promise<never>((_, reject) => {
+        timer = setTimeout(() => reject(new Error('Gemini API request timed out after 45s (504).')), 45000);
+      }),
+    ]).finally(() => {
+      if (timer) clearTimeout(timer);
     });
 
     totalInputTokens += response.usageMetadata?.promptTokenCount ?? 0;

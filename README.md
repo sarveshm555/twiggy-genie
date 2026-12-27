@@ -165,12 +165,13 @@ Generates honest reports in `backend/eval-results/latest-report.md` and `latest-
 - [x] Backend-enforced safety engine (all 12 rules + prompt-injection sanitizer + secret redaction)
 - [x] Order confirmation security (`preview_order` → TTL + SHA-256 `cartHash` → atomic `place_order` + > ₹2,000 gate)
 - [x] Gemini multi-turn tool-calling agent + SSE streaming + Genie Transparency Engine timeline
-- [x] Official `twiggy_genie_v1` dataset inspected (120 restaurants, 9 closed, 3,000 dishes, 768 Jain, 8 prompt-injection descriptions detected) & importer verified in `--inspect` mode
-- [x] Automated unit & MCP integration test suites (`vitest` + `mongodb-memory-server`)
-- [x] 40-intent official evaluation runner (`backend/src/scripts/eval.ts` reading `twiggy_genie_v1/intents.json`)
-- [ ] **MongoDB Atlas import:** Run `npm run dataset:import -- --replace` once `MONGODB_URI` is set in `backend/.env`
-- [ ] **Live LLM evaluation report:** Run `npm run eval` once Atlas import + `GEMINI_API_KEY` are configured
-- [ ] **Cloud deployment (Vercel + Render + Atlas):** Config files ready (`render.yaml`, `frontend/vercel.json`); pending credentials & live deploy
+- [x] Official `twiggy_genie_v1` dataset imported into MongoDB Atlas (**120 restaurants, 9 closed, 3,000 dishes, 768 Jain, 0 duplicates, 0 orphans**)
+- [x] Automated unit & MCP integration test suites (`vitest` + `mongodb-memory-server`: safety, confirmation security, and full official dataset MCP SDK audit)
+- [x] 40-intent live Gemini evaluation completed against Render (**39/40 = 97.5% task success rate, 0 constraint violations**, [latest-report.md](./backend/eval-results/latest-report.md))
+- [x] Live deployment & browser verification:
+  - **Frontend (Vercel):** https://twiggy-genie-weld-kappa.vercel.app
+  - **Backend (Render):** https://twiggy-genie-backend-bhbn.onrender.com (`/api/health` & remote `/mcp`)
+  - **Repository:** https://github.com/sarveshm555/twiggy-genie
 
 ---
 

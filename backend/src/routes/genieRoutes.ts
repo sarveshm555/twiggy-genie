@@ -102,45 +102,55 @@ router.post('/chat', async (req, res, next) => {
       }
     };
 
-    emit('conversation', { conversationId: String(conv._id) });
+    const heartbeat = setInterval(() => {
+      if (!res.writableEnded) {
+        res.write(': keepalive\n\n');
+      }
+    }, 12000);
 
-    const historySnapshot = [...conv.messages];
-    const result = await runGenieAgentTurn({
-      user: req.user!,
-      history: historySnapshot,
-      userMessage: body.message,
-      emit,
-    });
+    try {
+      emit('conversation', { conversationId: String(conv._id) });
 
-    conv.messages.push(
-      {
-        role: 'user',
-        content: body.message,
-        toolTraces: [],
-        recommendedItems: [],
-        createdAt: new Date(),
-      },
-      {
-        role: 'assistant',
+      const historySnapshot = [...conv.messages];
+      const result = await runGenieAgentTurn({
+        user: req.user!,
+        history: historySnapshot,
+        userMessage: body.message,
+        emit,
+      });
+
+      conv.messages.push(
+        {
+          role: 'user',
+          content: body.message,
+          toolTraces: [],
+          recommendedItems: [],
+          createdAt: new Date(),
+        },
+        {
+          role: 'assistant',
+          content: result.content,
+          toolTraces: result.toolTraces,
+          recommendedItems: result.recommendedItems,
+          previewSnapshot: result.previewSnapshot,
+          createdAt: new Date(),
+        }
+      );
+      await conv.save();
+
+      emit('done', {
+        conversationId: String(conv._id),
         content: result.content,
         toolTraces: result.toolTraces,
         recommendedItems: result.recommendedItems,
         previewSnapshot: result.previewSnapshot,
-        createdAt: new Date(),
-      }
-    );
-    await conv.save();
-
-    emit('done', {
-      conversationId: String(conv._id),
-      content: result.content,
-      toolTraces: result.toolTraces,
-      recommendedItems: result.recommendedItems,
-      previewSnapshot: result.previewSnapshot,
-      latencyMs: result.latencyMs,
-      toolCallsCount: result.toolCallsCount,
-    });
-    res.end();
+        latencyMs: result.latencyMs,
+        toolCallsCount: result.toolCallsCount,
+      });
+      res.end();
+    } finally {
+      clearInterval(heartbeat);
+    }
   } catch (err) {
     if (res.headersSent) {
       const msg = err instanceof Error ? err.message : 'Streaming error';

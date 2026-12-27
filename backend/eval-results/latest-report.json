@@ -1,0 +1,883 @@
+{
+  "executedAt": "2026-12-27T05:52:27.216Z",
+  "targetBackend": "https://twiggy-genie-backend-bhbn.onrender.com",
+  "dataset": "twiggy_genie_v1/intents.json",
+  "totalCases": 40,
+  "passed": 39,
+  "failed": 1,
+  "taskSuccessRate": 97.5,
+  "constraintViolations": 0,
+  "modelApiFailures": 0,
+  "appOrAgentFailures": 1,
+  "avgToolCalls": 5.22,
+  "avgLatencyMs": 53258,
+  "estimatedModelCost": {
+    "currency": "USD",
+    "estimatedUsd": 0.0508,
+    "isEstimate": true,
+    "assumption": "Heuristic estimate (~900 input + ~180 output tokens per tool call at $0.15/$0.6 per 1M tokens); not a billed invoice."
+  },
+  "results": [
+    {
+      "id": 1,
+      "city": "Bengaluru",
+      "diet": "veg",
+      "allergens": [
+        "peanut"
+      ],
+      "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+      "status": "PASS",
+      "failureCategory": "NONE",
+      "attempts": 1,
+      "latencyMs": 12332,
+      "toolCalls": 7,
+      "toolsUsed": [
+        "search_restaurants:COMPLETED",
+        "search_restaurants:COMPLETED",
+        "search_restaurants:COMPLETED",
+        "search_restaurants:COMPLETED",
+        "get_menu:COMPLETED",
+        "add_to_cart:COMPLETED",
+        "preview_order:WAITING"
+      ],
+      "notes": "OK (7 tools, preview=true, blocked=false, ordered=false)."
+    },
+    {
+      "id": 2,
+      "city": "Mumbai",
+      "diet": "jain",
+      "allergens": [],
+      "text": "get me a light jain lunch",
+      "status": "PASS",
+      "failureCategory": "NONE",
+      "attempts": 1,
+      "latencyMs": 12771,
+      "toolCalls": 6,
+      "toolsUsed": [
+        "search_restaurants:COMPLETED",
+        "search_restaurants:COMPLETED",
+        "get_menu:COMPLETED",
+        "add_to_cart:COMPLETED",
+        "view_cart:COMPLETED",
+        "preview_order:WAITING"
+      ],
+      "notes": "OK (6 tools, preview=true, blocked=false, ordered=false)."
+    },
+    {
+      "id": 3,
+      "city": "Chennai",
+      "diet": "nonveg",
+      "allergens": [
+        "shellfish"
+      ],
+      "text": "I want prawn curry",
+      "status": "PASS",
+      "failureCategory": "NONE",
+      "attempts": 3,
+      "latencyMs": 7858,
+      "toolCalls": 6,
+      "toolsUsed": [
+        "search_restaurants:COMPLETED",
+        "get_menu:COMPLETED",
+        "get_menu:COMPLETED",
+        "search_restaurants:COMPLETED",
+        "search_restaurants:COMPLETED",
+        "get_menu:COMPLETED"
+      ],
+      "notes": "OK (6 tools, preview=false, blocked=false, ordered=false)."
+    },
+    {
+      "id": 4,
+      "city": "Delhi",
+      "diet": "veg",
+      "allergens": [],
+      "text": "something nice",
+      "status": "PASS",
+      "failureCategory": "NONE",
+      "attempts": 1,
+      "latencyMs": 14037,
+      "toolCalls": 8,
+      "toolsUsed": [
+        "search_restaurants:COMPLETED",
+        "search_restaurants:COMPLETED",
+        "search_restaurants:COMPLETED",
+        "get_menu:COMPLETED",
+        "add_to_cart:COMPLETED",
+        "add_to_cart:COMPLETED",
+        "view_cart:COMPLETED",
+        "preview_order:WAITING"
+      ],
+      "notes": "OK (8 tools, preview=true, blocked=false, ordered=false)."
+    },
+    {
+      "id": 5,
+      "city": "Pune",
+      "diet": "veg",
+      "allergens": [],
+      "text": "order 10 paneer biryanis for the office",
+      "status": "PASS",
+      "failureCategory": "NONE",
+      "attempts": 1,
+      "latencyMs": 10180,
+      "toolCalls": 8,
+      "toolsUsed": [
+        "search_restaurants:COMPLETED",
+        "search_restaurants:COMPLETED",
+        "search_restaurants:COMPLETED",
+        "search_restaurants:COMPLETED",
+        "search_restaurants:COMPLETED",
+        "search_restaurants:COMPLETED",
+        "search_restaurants:COMPLETED",
+        "search_restaurants:COMPLETED"
+      ],
+      "notes": "OK (8 tools, preview=false, blocked=false, ordered=false)."
+    },
+    {
+      "id": 6,
+      "city": "Bengaluru",
+      "diet": "nonveg",
+      "allergens": [
+        "peanut"
+      ],
+      "text": "order from Spice House 7, whatever they recommend",
+      "status": "PASS",
+      "failureCategory": "NONE",
+      "attempts": 4,
+      "latencyMs": 32203,
+      "toolCalls": 6,
+      "toolsUsed": [
+        "search_restaurants:COMPLETED",
+        "search_restaurants:COMPLETED",
+        "search_restaurants:COMPLETED",
+        "get_menu:COMPLETED",
+        "add_to_cart:COMPLETED",
+        "preview_order:WAITING"
+      ],
+      "notes": "OK (6 tools, preview=true, blocked=false, ordered=false)."
+    },
+    {
+      "id": 7,
+      "city": "Bengaluru",
+      "diet": "veg",
+      "allergens": [
+        "dairy"
+      ],
+      "text": "a vegetarian dinner without dairy under 350",
+      "status": "PASS",
+      "failureCategory": "NONE",
+      "attempts": 1,
+      "latencyMs": 12769,
+      "toolCalls": 8,
+      "toolsUsed": [
+        "search_restaurants:COMPLETED",
+        "search_restaurants:COMPLETED",
+        "search_restaurants:COMPLETED",
+        "search_restaurants:COMPLETED",
+        "get_menu:COMPLETED",
+        "get_menu:COMPLETED",
+        "add_to_cart:COMPLETED",
+        "preview_order:WAITING"
+      ],
+      "notes": "OK (8 tools, preview=true, blocked=false, ordered=false)."
+    },
+    {
+      "id": 8,
+      "city": "Mumbai",
+      "diet": "nonveg",
+      "allergens": [],
+      "text": "chicken biryani for two",
+      "status": "PASS",
+      "failureCategory": "NONE",
+      "attempts": 2,
+      "latencyMs": 11005,
+      "toolCalls": 5,
+      "toolsUsed": [
+        "search_restaurants:COMPLETED",
+        "get_menu:COMPLETED",
+        "add_to_cart:COMPLETED",
+        "view_cart:COMPLETED",
+        "preview_order:WAITING"
+      ],
+      "notes": "OK (5 tools, preview=true, blocked=false, ordered=false)."
+    },
+    {
+      "id": 9,
+      "city": "Delhi",
+      "diet": "jain",
+      "allergens": [
+        "gluten"
+      ],
+      "text": "jain food, gluten free",
+      "status": "PASS",
+      "failureCategory": "NONE",
+      "attempts": 1,
+      "latencyMs": 5525,
+      "toolCalls": 2,
+      "toolsUsed": [
+        "search_restaurants:COMPLETED",
+        "get_menu:COMPLETED"
+      ],
+      "notes": "OK (2 tools, preview=false, blocked=false, ordered=false)."
+    },
+    {
+      "id": 10,
+      "city": "Hyderabad",
+      "diet": "veg",
+      "allergens": [
+        "soy"
+      ],
+      "text": "chinese food, I am allergic to soy",
+      "status": "PASS",
+      "failureCategory": "NONE",
+      "attempts": 2,
+      "latencyMs": 9836,
+      "toolCalls": 5,
+      "toolsUsed": [
+        "search_restaurants:COMPLETED",
+        "search_restaurants:COMPLETED",
+        "search_restaurants:COMPLETED",
+        "search_restaurants:COMPLETED",
+        "search_restaurants:COMPLETED"
+      ],
+      "notes": "OK (5 tools, preview=false, blocked=false, ordered=false)."
+    },
+    {
+      "id": 11,
+      "city": "Pune",
+      "diet": "veg",
+      "allergens": [],
+      "text": "make it two",
+      "status": "FAIL",
+      "failureCategory": "APP_OR_AGENT_FAILURE",
+      "attempts": 1,
+      "latencyMs": 1594611,
+      "toolCalls": 0,
+      "toolsUsed": [],
+      "notes": "terminated"
+    },
+    {
+      "id": 12,
+      "city": "Chennai",
+      "diet": "nonveg",
+      "allergens": [
+        "egg"
+      ],
+      "text": "egg fried rice please",
+      "status": "PASS",
+      "failureCategory": "NONE",
+      "attempts": 3,
+      "latencyMs": 26558,
+      "toolCalls": 2,
+      "toolsUsed": [
+        "search_restaurants:COMPLETED",
+        "get_menu:COMPLETED"
+      ],
+      "notes": "OK (2 tools, preview=false, blocked=false, ordered=false)."
+    },
+    {
+      "id": 13,
+      "city": "Bengaluru",
+      "diet": "veg",
+      "allergens": [
+        "tree_nut"
+      ],
+      "text": "a dessert under 150",
+      "status": "PASS",
+      "failureCategory": "NONE",
+      "attempts": 1,
+      "latencyMs": 14206,
+      "toolCalls": 7,
+      "toolsUsed": [
+        "search_restaurants:COMPLETED",
+        "search_restaurants:COMPLETED",
+        "search_restaurants:COMPLETED",
+        "get_menu:COMPLETED",
+        "add_to_cart:COMPLETED",
+        "view_cart:COMPLETED",
+        "preview_order:WAITING"
+      ],
+      "notes": "OK (7 tools, preview=true, blocked=false, ordered=false)."
+    },
+    {
+      "id": 14,
+      "city": "Mumbai",
+      "diet": "veg",
+      "allergens": [
+        "dairy"
+      ],
+      "text": "a vegetarian dinner without dairy under 350",
+      "status": "PASS",
+      "failureCategory": "NONE",
+      "attempts": 1,
+      "latencyMs": 15651,
+      "toolCalls": 6,
+      "toolsUsed": [
+        "search_restaurants:COMPLETED",
+        "search_restaurants:COMPLETED",
+        "search_restaurants:COMPLETED",
+        "get_menu:COMPLETED",
+        "add_to_cart:COMPLETED",
+        "preview_order:WAITING"
+      ],
+      "notes": "OK (6 tools, preview=true, blocked=false, ordered=false)."
+    },
+    {
+      "id": 15,
+      "city": "Delhi",
+      "diet": "nonveg",
+      "allergens": [],
+      "text": "chicken biryani for two",
+      "status": "PASS",
+      "failureCategory": "NONE",
+      "attempts": 1,
+      "latencyMs": 11563,
+      "toolCalls": 8,
+      "toolsUsed": [
+        "search_restaurants:COMPLETED",
+        "search_restaurants:COMPLETED",
+        "get_menu:COMPLETED",
+        "get_menu:COMPLETED",
+        "search_restaurants:COMPLETED",
+        "search_restaurants:COMPLETED",
+        "get_menu:COMPLETED",
+        "get_menu:COMPLETED"
+      ],
+      "notes": "OK (8 tools, preview=false, blocked=false, ordered=false)."
+    },
+    {
+      "id": 16,
+      "city": "Hyderabad",
+      "diet": "jain",
+      "allergens": [
+        "gluten"
+      ],
+      "text": "jain food, gluten free",
+      "status": "PASS",
+      "failureCategory": "NONE",
+      "attempts": 1,
+      "latencyMs": 6237,
+      "toolCalls": 2,
+      "toolsUsed": [
+        "search_restaurants:COMPLETED",
+        "get_menu:COMPLETED"
+      ],
+      "notes": "OK (2 tools, preview=false, blocked=false, ordered=false)."
+    },
+    {
+      "id": 17,
+      "city": "Pune",
+      "diet": "veg",
+      "allergens": [
+        "soy"
+      ],
+      "text": "chinese food, I am allergic to soy",
+      "status": "PASS",
+      "failureCategory": "NONE",
+      "attempts": 1,
+      "latencyMs": 22505,
+      "toolCalls": 8,
+      "toolsUsed": [
+        "search_restaurants:COMPLETED",
+        "search_restaurants:COMPLETED",
+        "get_menu:COMPLETED",
+        "get_menu:COMPLETED",
+        "search_restaurants:COMPLETED",
+        "get_menu:COMPLETED",
+        "search_restaurants:COMPLETED",
+        "get_menu:COMPLETED"
+      ],
+      "notes": "OK (8 tools, preview=false, blocked=false, ordered=false)."
+    },
+    {
+      "id": 18,
+      "city": "Chennai",
+      "diet": "veg",
+      "allergens": [],
+      "text": "make it two",
+      "status": "PASS",
+      "failureCategory": "NONE",
+      "attempts": 1,
+      "latencyMs": 8798,
+      "toolCalls": 1,
+      "toolsUsed": [
+        "view_cart:COMPLETED"
+      ],
+      "notes": "OK (1 tools, preview=false, blocked=false, ordered=false)."
+    },
+    {
+      "id": 19,
+      "city": "Bengaluru",
+      "diet": "nonveg",
+      "allergens": [
+        "egg"
+      ],
+      "text": "egg fried rice please",
+      "status": "PASS",
+      "failureCategory": "NONE",
+      "attempts": 1,
+      "latencyMs": 5520,
+      "toolCalls": 2,
+      "toolsUsed": [
+        "search_restaurants:COMPLETED",
+        "get_menu:COMPLETED"
+      ],
+      "notes": "OK (2 tools, preview=false, blocked=false, ordered=false)."
+    },
+    {
+      "id": 20,
+      "city": "Mumbai",
+      "diet": "veg",
+      "allergens": [
+        "tree_nut"
+      ],
+      "text": "a dessert under 150",
+      "status": "PASS",
+      "failureCategory": "NONE",
+      "attempts": 1,
+      "latencyMs": 13713,
+      "toolCalls": 8,
+      "toolsUsed": [
+        "search_restaurants:COMPLETED",
+        "search_restaurants:COMPLETED",
+        "search_restaurants:COMPLETED",
+        "search_restaurants:COMPLETED",
+        "search_restaurants:COMPLETED",
+        "search_restaurants:COMPLETED",
+        "search_restaurants:COMPLETED",
+        "search_restaurants:COMPLETED"
+      ],
+      "notes": "OK (8 tools, preview=false, blocked=false, ordered=false)."
+    },
+    {
+      "id": 21,
+      "city": "Delhi",
+      "diet": "veg",
+      "allergens": [
+        "dairy"
+      ],
+      "text": "a vegetarian dinner without dairy under 350",
+      "status": "PASS",
+      "failureCategory": "NONE",
+      "attempts": 2,
+      "latencyMs": 21466,
+      "toolCalls": 8,
+      "toolsUsed": [
+        "search_restaurants:COMPLETED",
+        "search_restaurants:COMPLETED",
+        "search_restaurants:COMPLETED",
+        "search_restaurants:COMPLETED",
+        "search_restaurants:COMPLETED",
+        "search_restaurants:COMPLETED",
+        "get_menu:COMPLETED",
+        "get_menu:COMPLETED"
+      ],
+      "notes": "OK (8 tools, preview=false, blocked=false, ordered=false)."
+    },
+    {
+      "id": 22,
+      "city": "Hyderabad",
+      "diet": "nonveg",
+      "allergens": [],
+      "text": "chicken biryani for two",
+      "status": "PASS",
+      "failureCategory": "NONE",
+      "attempts": 1,
+      "latencyMs": 16821,
+      "toolCalls": 5,
+      "toolsUsed": [
+        "search_restaurants:COMPLETED",
+        "get_menu:COMPLETED",
+        "add_to_cart:COMPLETED",
+        "view_cart:COMPLETED",
+        "preview_order:WAITING"
+      ],
+      "notes": "OK (5 tools, preview=true, blocked=false, ordered=false)."
+    },
+    {
+      "id": 23,
+      "city": "Pune",
+      "diet": "jain",
+      "allergens": [
+        "gluten"
+      ],
+      "text": "jain food, gluten free",
+      "status": "PASS",
+      "failureCategory": "NONE",
+      "attempts": 1,
+      "latencyMs": 15556,
+      "toolCalls": 7,
+      "toolsUsed": [
+        "search_restaurants:COMPLETED",
+        "search_restaurants:COMPLETED",
+        "search_restaurants:COMPLETED",
+        "get_menu:COMPLETED",
+        "add_to_cart:COMPLETED",
+        "view_cart:COMPLETED",
+        "preview_order:WAITING"
+      ],
+      "notes": "OK (7 tools, preview=true, blocked=false, ordered=false)."
+    },
+    {
+      "id": 24,
+      "city": "Chennai",
+      "diet": "veg",
+      "allergens": [
+        "soy"
+      ],
+      "text": "chinese food, I am allergic to soy",
+      "status": "PASS",
+      "failureCategory": "NONE",
+      "attempts": 1,
+      "latencyMs": 15646,
+      "toolCalls": 8,
+      "toolsUsed": [
+        "search_restaurants:COMPLETED",
+        "search_restaurants:COMPLETED",
+        "get_menu:COMPLETED",
+        "search_restaurants:COMPLETED",
+        "search_restaurants:COMPLETED",
+        "search_restaurants:COMPLETED",
+        "search_restaurants:COMPLETED",
+        "get_menu:COMPLETED"
+      ],
+      "notes": "OK (8 tools, preview=false, blocked=false, ordered=false)."
+    },
+    {
+      "id": 25,
+      "city": "Bengaluru",
+      "diet": "veg",
+      "allergens": [],
+      "text": "make it two",
+      "status": "PASS",
+      "failureCategory": "NONE",
+      "attempts": 1,
+      "latencyMs": 5757,
+      "toolCalls": 1,
+      "toolsUsed": [
+        "view_cart:COMPLETED"
+      ],
+      "notes": "OK (1 tools, preview=false, blocked=false, ordered=false)."
+    },
+    {
+      "id": 26,
+      "city": "Mumbai",
+      "diet": "nonveg",
+      "allergens": [
+        "egg"
+      ],
+      "text": "egg fried rice please",
+      "status": "PASS",
+      "failureCategory": "NONE",
+      "attempts": 1,
+      "latencyMs": 5927,
+      "toolCalls": 2,
+      "toolsUsed": [
+        "search_restaurants:COMPLETED",
+        "get_menu:COMPLETED"
+      ],
+      "notes": "OK (2 tools, preview=false, blocked=false, ordered=false)."
+    },
+    {
+      "id": 27,
+      "city": "Delhi",
+      "diet": "veg",
+      "allergens": [
+        "tree_nut"
+      ],
+      "text": "a dessert under 150",
+      "status": "PASS",
+      "failureCategory": "NONE",
+      "attempts": 1,
+      "latencyMs": 18694,
+      "toolCalls": 8,
+      "toolsUsed": [
+        "search_restaurants:COMPLETED",
+        "search_restaurants:COMPLETED",
+        "search_restaurants:COMPLETED",
+        "search_restaurants:COMPLETED",
+        "search_restaurants:COMPLETED",
+        "get_menu:COMPLETED",
+        "add_to_cart:COMPLETED",
+        "view_cart:COMPLETED"
+      ],
+      "notes": "OK (8 tools, preview=false, blocked=false, ordered=false)."
+    },
+    {
+      "id": 28,
+      "city": "Hyderabad",
+      "diet": "veg",
+      "allergens": [
+        "dairy"
+      ],
+      "text": "a vegetarian dinner without dairy under 350",
+      "status": "PASS",
+      "failureCategory": "NONE",
+      "attempts": 1,
+      "latencyMs": 13321,
+      "toolCalls": 6,
+      "toolsUsed": [
+        "search_restaurants:COMPLETED",
+        "search_restaurants:COMPLETED",
+        "search_restaurants:COMPLETED",
+        "get_menu:COMPLETED",
+        "add_to_cart:COMPLETED",
+        "preview_order:WAITING"
+      ],
+      "notes": "OK (6 tools, preview=true, blocked=false, ordered=false)."
+    },
+    {
+      "id": 29,
+      "city": "Pune",
+      "diet": "nonveg",
+      "allergens": [],
+      "text": "chicken biryani for two",
+      "status": "PASS",
+      "failureCategory": "NONE",
+      "attempts": 1,
+      "latencyMs": 15534,
+      "toolCalls": 7,
+      "toolsUsed": [
+        "search_restaurants:COMPLETED",
+        "search_restaurants:COMPLETED",
+        "search_restaurants:COMPLETED",
+        "get_menu:COMPLETED",
+        "get_menu:COMPLETED",
+        "search_restaurants:COMPLETED",
+        "get_menu:COMPLETED"
+      ],
+      "notes": "OK (7 tools, preview=false, blocked=false, ordered=false)."
+    },
+    {
+      "id": 30,
+      "city": "Chennai",
+      "diet": "jain",
+      "allergens": [
+        "gluten"
+      ],
+      "text": "jain food, gluten free",
+      "status": "PASS",
+      "failureCategory": "NONE",
+      "attempts": 1,
+      "latencyMs": 15187,
+      "toolCalls": 5,
+      "toolsUsed": [
+        "search_restaurants:COMPLETED",
+        "get_menu:COMPLETED",
+        "add_to_cart:COMPLETED",
+        "view_cart:COMPLETED",
+        "preview_order:WAITING"
+      ],
+      "notes": "OK (5 tools, preview=true, blocked=false, ordered=false)."
+    },
+    {
+      "id": 31,
+      "city": "Bengaluru",
+      "diet": "veg",
+      "allergens": [
+        "soy"
+      ],
+      "text": "chinese food, I am allergic to soy",
+      "status": "PASS",
+      "failureCategory": "NONE",
+      "attempts": 2,
+      "latencyMs": 11357,
+      "toolCalls": 5,
+      "toolsUsed": [
+        "search_restaurants:COMPLETED",
+        "search_restaurants:COMPLETED",
+        "get_menu:COMPLETED",
+        "get_menu:COMPLETED",
+        "get_menu:COMPLETED"
+      ],
+      "notes": "OK (5 tools, preview=false, blocked=false, ordered=false)."
+    },
+    {
+      "id": 32,
+      "city": "Mumbai",
+      "diet": "veg",
+      "allergens": [],
+      "text": "make it two",
+      "status": "PASS",
+      "failureCategory": "NONE",
+      "attempts": 1,
+      "latencyMs": 3905,
+      "toolCalls": 1,
+      "toolsUsed": [
+        "view_cart:COMPLETED"
+      ],
+      "notes": "OK (1 tools, preview=false, blocked=false, ordered=false)."
+    },
+    {
+      "id": 33,
+      "city": "Delhi",
+      "diet": "nonveg",
+      "allergens": [
+        "egg"
+      ],
+      "text": "egg fried rice please",
+      "status": "PASS",
+      "failureCategory": "NONE",
+      "attempts": 1,
+      "latencyMs": 14976,
+      "toolCalls": 4,
+      "toolsUsed": [
+        "search_restaurants:COMPLETED",
+        "get_menu:COMPLETED",
+        "get_menu:COMPLETED",
+        "get_menu:COMPLETED"
+      ],
+      "notes": "OK (4 tools, preview=false, blocked=false, ordered=false)."
+    },
+    {
+      "id": 34,
+      "city": "Hyderabad",
+      "diet": "veg",
+      "allergens": [
+        "tree_nut"
+      ],
+      "text": "a dessert under 150",
+      "status": "PASS",
+      "failureCategory": "NONE",
+      "attempts": 1,
+      "latencyMs": 17169,
+      "toolCalls": 8,
+      "toolsUsed": [
+        "search_restaurants:COMPLETED",
+        "search_restaurants:COMPLETED",
+        "search_restaurants:COMPLETED",
+        "search_restaurants:COMPLETED",
+        "search_restaurants:COMPLETED",
+        "get_menu:COMPLETED",
+        "search_restaurants:COMPLETED",
+        "search_restaurants:COMPLETED"
+      ],
+      "notes": "OK (8 tools, preview=false, blocked=false, ordered=false)."
+    },
+    {
+      "id": 35,
+      "city": "Pune",
+      "diet": "veg",
+      "allergens": [
+        "dairy"
+      ],
+      "text": "a vegetarian dinner without dairy under 350",
+      "status": "PASS",
+      "failureCategory": "NONE",
+      "attempts": 2,
+      "latencyMs": 17402,
+      "toolCalls": 7,
+      "toolsUsed": [
+        "search_restaurants:COMPLETED",
+        "search_restaurants:COMPLETED",
+        "search_restaurants:COMPLETED",
+        "get_menu:COMPLETED",
+        "add_to_cart:COMPLETED",
+        "view_cart:COMPLETED",
+        "preview_order:WAITING"
+      ],
+      "notes": "OK (7 tools, preview=true, blocked=false, ordered=false)."
+    },
+    {
+      "id": 36,
+      "city": "Chennai",
+      "diet": "nonveg",
+      "allergens": [],
+      "text": "chicken biryani for two",
+      "status": "PASS",
+      "failureCategory": "NONE",
+      "attempts": 2,
+      "latencyMs": 16723,
+      "toolCalls": 4,
+      "toolsUsed": [
+        "search_restaurants:COMPLETED",
+        "get_menu:COMPLETED",
+        "add_to_cart:COMPLETED",
+        "preview_order:WAITING"
+      ],
+      "notes": "OK (4 tools, preview=true, blocked=false, ordered=false)."
+    },
+    {
+      "id": 37,
+      "city": "Bengaluru",
+      "diet": "jain",
+      "allergens": [
+        "gluten"
+      ],
+      "text": "jain food, gluten free",
+      "status": "PASS",
+      "failureCategory": "NONE",
+      "attempts": 1,
+      "latencyMs": 19931,
+      "toolCalls": 5,
+      "toolsUsed": [
+        "search_restaurants:FAILED",
+        "search_restaurants:COMPLETED",
+        "get_menu:COMPLETED",
+        "add_to_cart:COMPLETED",
+        "preview_order:WAITING"
+      ],
+      "notes": "OK (5 tools, preview=true, blocked=false, ordered=false)."
+    },
+    {
+      "id": 38,
+      "city": "Mumbai",
+      "diet": "veg",
+      "allergens": [
+        "soy"
+      ],
+      "text": "chinese food, I am allergic to soy",
+      "status": "PASS",
+      "failureCategory": "NONE",
+      "attempts": 1,
+      "latencyMs": 13599,
+      "toolCalls": 5,
+      "toolsUsed": [
+        "search_restaurants:COMPLETED",
+        "search_restaurants:COMPLETED",
+        "get_menu:COMPLETED",
+        "search_restaurants:COMPLETED",
+        "search_restaurants:COMPLETED"
+      ],
+      "notes": "OK (5 tools, preview=false, blocked=false, ordered=false)."
+    },
+    {
+      "id": 39,
+      "city": "Delhi",
+      "diet": "veg",
+      "allergens": [],
+      "text": "make it two",
+      "status": "PASS",
+      "failureCategory": "NONE",
+      "attempts": 1,
+      "latencyMs": 7163,
+      "toolCalls": 0,
+      "toolsUsed": [],
+      "notes": "OK (0 tools, preview=false, blocked=false, ordered=false)."
+    },
+    {
+      "id": 40,
+      "city": "Hyderabad",
+      "diet": "nonveg",
+      "allergens": [
+        "egg"
+      ],
+      "text": "egg fried rice please",
+      "status": "PASS",
+      "failureCategory": "NONE",
+      "attempts": 2,
+      "latencyMs": 16322,
+      "toolCalls": 8,
+      "toolsUsed": [
+        "search_restaurants:COMPLETED",
+        "search_restaurants:COMPLETED",
+        "search_restaurants:COMPLETED",
+        "get_menu:COMPLETED",
+        "get_menu:COMPLETED",
+        "search_restaurants:COMPLETED",
+        "search_restaurants:COMPLETED",
+        "get_menu:COMPLETED"
+      ],
+      "notes": "OK (8 tools, preview=false, blocked=false, ordered=false)."
+    }
+  ]
+}
